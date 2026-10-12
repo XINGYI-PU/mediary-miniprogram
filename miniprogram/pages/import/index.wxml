@@ -1,0 +1,257 @@
+<view class="page">
+  <view class="heading">{{L.rx_title}}</view>
+  <view class="notice">{{L.rx_warning}}</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view wx:if="{{done}}" class="card">
+    <view class="title">{{L.rx_done}}</view>
+    <view class="muted paragraph">{{L.rx_subscribe}}</view>
+    <button class="primary" bindtap="home">{{L.rx_home}}</button>
+  </view>
+  <block wx:elif="{{stage === 'image'}}">
+    <view class="card">
+      <view class="muted paragraph">{{L.rx_imageHint}}</view>
+      <button
+        class="secondary"
+        bindtap="choose"
+        disabled="{{busy}}"
+      >{{L.rx_choose}}</button>
+      <image
+        wx:if="{{imagePath}}"
+        src="{{imagePath}}"
+        mode="widthFix"
+        class="source-image"
+        bindtap="preview"
+      />
+      <button
+        wx:if="{{imagePath}}"
+        class="primary spaced"
+        bindtap="recognize"
+        disabled="{{busy}}"
+        loading="{{busy}}"
+      >{{L.rx_ocr}}</button>
+    </view>
+  </block>
+  <block wx:elif="{{stage === 'text'}}">
+    <view class="card">
+      <view class="title">{{L.rx_textTitle}}</view>
+      <view
+        wx:if="{{lowConfidence}}"
+        class="notice spaced"
+      >{{L.rx_low}}</view>
+      <view class="muted paragraph">{{L.rx_textHint}}</view>
+      <textarea
+        value="{{text}}"
+        maxlength="12000"
+        bindinput="editText"
+        disabled="{{busy}}"
+        class="ocr-text"
+        cursor-spacing="40"
+      />
+      <button
+        class="primary spaced"
+        bindtap="organize"
+        loading="{{busy}}"
+        disabled="{{busy}}"
+      >{{L.rx_model}}</button>
+      <button class="link spaced" bindtap="preview">{{L.rx_original}}</button>
+    </view>
+  </block>
+  <block wx:elif="{{stage === 'schedule'}}">
+    <view class="schedule-intro">
+      <view class="title">{{L.rx_scheduleTitle}}</view>
+      <view class="muted paragraph">{{L.rx_scheduleHint}}</view>
+      <view class="small">{{L.slots_localTime}}</view>
+    </view>
+    <view
+      wx:for="{{slots}}"
+      wx:for-item="slot"
+      wx:key="key"
+      class="card import-slot"
+    >
+      <view class="row import-slot-header">
+        <view class="import-slot-time">
+          <view class="label">{{L.group_time}}</view>
+          <picker
+            mode="time"
+            value="{{slot.time || '12:00'}}"
+            data-key="{{slot.key}}"
+            bindchange="groupTime"
+            disabled="{{busy || locked}}"
+          >
+            <view class="import-clock">{{slot.time || L.rx_pickTime}} ⌄</view>
+          </picker>
+        </view>
+        <button
+          wx:if="{{timeGroups.length > 1}}"
+          class="link"
+          data-key="{{slot.key}}"
+          bindtap="removeGroup"
+          disabled="{{busy || locked}}"
+        >{{L.rx_removeSlot}}</button>
+      </view>
+      <view class="small paragraph">{{L.rx_selectMedicines}}</view>
+      <view
+        wx:for="{{slot.medicines}}"
+        wx:for-item="medicine"
+        wx:key="id"
+        class="import-medicine"
+      >
+        <checkbox-group
+          data-key="{{slot.key}}"
+          data-id="{{medicine.id}}"
+          bindchange="toggleMedicine"
+        >
+          <label class="import-choice">
+            <checkbox
+              value="{{medicine.id}}"
+              checked="{{medicine.included}}"
+              disabled="{{busy || locked || !medicine.supported}}"
+            />
+            <view class="import-choice-copy">
+              <view class="title">{{medicine.name || (medicine.manual ? L.group_drug : L.rx_unnamed)}}</view>
+              <view class="muted">{{L.k42}} {{medicine.dose || L.rx_missingDose}}</view>
+              <view class="small">{{medicine.frequencyText}}</view>
+              <text
+                wx:if="{{medicine.included}}"
+                class="badge"
+              >{{medicine.confirmed ? L.rx_confirmed : L.rx_needsReview}}</text>
+            </view>
+          </label>
+        </checkbox-group>
+        <view wx:if="{{!medicine.supported}}" class="notice">{{L[medicine.blockedReason] || L.rx_unsupported}}<view
+          class="evidence"
+        >{{medicine.source || L.rx_noEvidence}}</view></view>
+        <view wx:if="{{medicine.included && medicine.supported}}">
+          <view
+            wx:if="{{medicine.uncertain}}"
+            class="notice spaced"
+          >{{L.rx_uncertain}}</view>
+          <view class="label">{{L.k72}}</view>
+          <input
+            value="{{medicine.name}}"
+            data-id="{{medicine.id}}"
+            data-field="name"
+            bindinput="medicineField"
+            maxlength="20"
+            cursor-spacing="40"
+            disabled="{{busy || locked}}"
+          />
+          <view class="label">{{L.k74}}</view>
+          <input
+            value="{{medicine.dose}}"
+            data-id="{{medicine.id}}"
+            data-field="dose"
+            bindinput="medicineField"
+            maxlength="20"
+            cursor-spacing="40"
+            disabled="{{busy || locked}}"
+          />
+          <view class="small paragraph">{{L.rx_assignedTimes}} {{medicine.timesText}}</view>
+          <view
+            wx:if="{{medicine.manual}}"
+            class="small paragraph"
+          >{{L.rx_manualHint}}</view>
+          <block wx:else>
+            <view class="label">{{L.rx_evidence}}</view>
+            <view class="evidence">{{medicine.source || L.rx_noEvidence}}</view>
+          </block>
+          <checkbox-group data-id="{{medicine.id}}" bindchange="confirmMedicine">
+            <label class="ack"><checkbox
+              value="yes"
+              checked="{{medicine.confirmed}}"
+              disabled="{{busy || locked}}"
+            />{{medicine.manual ? L.rx_manualAck : L.rx_ack}}</label>
+          </checkbox-group>
+        </view>
+      </view>
+      <button
+        class="secondary group-add-drug"
+        data-key="{{slot.key}}"
+        bindtap="addMedicine"
+        disabled="{{busy || locked || items.length >= 20}}"
+      >{{L.group_add}}</button>
+    </view>
+    <button
+      wx:if="{{timeGroups.length < 6 && !locked}}"
+      class="secondary spaced"
+      bindtap="addGroup"
+      disabled="{{busy}}"
+    >{{L.rx_addSlot}}</button>
+    <view class="card import-shared-fields">
+      <view class="small">{{L.group_sharedFields}}</view>
+      <view class="small">{{L.course_optional}}</view>
+      <view class="label">{{L.course_startDate}}</view>
+      <view class="row time-input">
+        <picker
+          mode="date"
+          value="{{startDate}}"
+          data-field="startDate"
+          bindchange="sharedField"
+          disabled="{{busy || locked}}"
+        >
+          <view>{{startDate || L.course_noStart}}</view>
+        </picker>
+        <button
+          wx:if="{{startDate}}"
+          class="link"
+          data-field="startDate"
+          bindtap="clearSharedDate"
+          disabled="{{busy || locked}}"
+        >{{L.course_clearDate}}</button>
+      </view>
+      <view class="label">{{L.course_endDate}}</view>
+      <view class="row time-input">
+        <picker
+          mode="date"
+          value="{{endDate}}"
+          data-field="endDate"
+          bindchange="sharedField"
+          disabled="{{busy || locked}}"
+        >
+          <view>{{endDate || L.course_noEnd}}</view>
+        </picker>
+        <button
+          wx:if="{{endDate}}"
+          class="link"
+          data-field="endDate"
+          bindtap="clearSharedDate"
+          disabled="{{busy || locked}}"
+        >{{L.course_clearDate}}</button>
+      </view>
+      <view class="small">{{L.rx_dates}}</view>
+      <view class="label">{{L.course_note}}</view>
+      <textarea
+        value="{{note}}"
+        data-field="note"
+        bindinput="sharedField"
+        maxlength="200"
+        cursor-spacing="40"
+        disabled="{{busy || locked}}"
+      />
+    </view>
+    <view class="card import-summary">
+      <view
+        class="title"
+      >{{L.rx_selectedCount}} {{selectedCount}} · {{L.rx_confirmedCount}} {{confirmedCount}}</view>
+      <view class="small paragraph">{{L.rx_timeHint}}</view>
+      <button
+        class="link"
+        bindtap="preview"
+        disabled="{{busy}}"
+      >{{L.rx_original}}</button>
+    </view>
+    <view wx:if="{{locked}}" class="notice">{{L.rx_retryHint}}</view>
+    <button
+      class="primary import-save"
+      bindtap="importPlans"
+      disabled="{{busy || !selectedCount}}"
+      loading="{{busy}}"
+    >{{locked ? L.rx_retry : L.rx_import}}</button>
+    <button
+      wx:if="{{!locked}}"
+      class="link spaced"
+      bindtap="restart"
+      disabled="{{busy}}"
+    >{{L.rx_backText}}</button>
+  </block>
+</view>

@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="heading">{{L.k152}}</view>
+  <view class="card">
+    <view class="title">{{L.k172}}</view>
+    <view class="paragraph muted">{{L.k173}}</view>
+    <view class="title">{{L.k174}}</view>
+    <view class="paragraph muted">{{L.k175}}</view>
+    <view class="title">{{L.k176}}</view>
+    <view class="paragraph muted">{{L.k177}}</view>
+    <view class="title">{{L.k178}}</view>
+    <view class="paragraph muted">{{L.k179}}</view>
+    <view class="title">{{L.k180}}</view>
+    <view class="paragraph muted">{{L.k181}}</view>
+    <view class="title">{{L.k182}}</view>
+    <view class="paragraph muted">{{L.k183}}</view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/home/index", "pages/privacy/index", "pages/family/index", "pages/import/index"],
+  "window": {
+    "navigationBarTitleText": "Medi日记",
+    "navigationBarBackgroundColor": "#F4F5F7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F5F7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

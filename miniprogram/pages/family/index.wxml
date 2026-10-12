@@ -1,0 +1,136 @@
+<view class="page">
+  <view class="eyebrow">{{L.k112}}</view>
+  <view class="heading">{{L.k45}}</view>
+  <view wx:if="{{!consent}}" class="card">
+    <view class="title">{{L.k113}}</view>
+    <view class="muted paragraph">{{L.k114}}</view>
+    <button class="link" bindtap="privacy">{{L.k16}}</button>
+    <button class="primary" bindtap="agree">{{L.k115}}</button>
+  </view>
+  <block wx:else>
+    <view class="notice">{{L.k116}}</view>
+    <view wx:if="{{error}}" class="error">{{error}}<button
+      bindtap="load"
+      disabled="{{busy}}"
+    >{{L.k117}}</button></view>
+    <view wx:if="{{token}}" class="card">
+      <view class="title">{{L.k118}}</view>
+      <view class="muted paragraph">{{L.k119}}</view>
+      <input
+        value="{{memberLabel}}"
+        maxlength="12"
+        data-field="memberLabel"
+        bindinput="field"
+        placeholder="{{L.k120}}"
+      />
+      <button
+        class="primary spaced"
+        bindtap="claim"
+        disabled="{{busy}}"
+      >{{L.k121}}</button>
+    </view>
+    <view class="section">{{L.k122}}</view>
+    <view class="card">
+      <block wx:if="{{outgoing && (outgoing.status === 'invited' || outgoing.status === 'requested' || outgoing.status === 'active')}}">
+        <view class="row">
+          <view class="title">{{outgoing.ownerLabel}}{{L.k123}}</view>
+          <text class="badge">{{outgoing.statusText}}</text>
+        </view>
+        <view class="muted paragraph">{{L.k124}}</view>
+        <view wx:if="{{outgoing.status === 'invited'}}">
+          <view
+            class="small"
+          >{{L.k125}} {{outgoing.expiry}}{{L.k126}}</view>
+          <button
+            class="primary"
+            open-type="share"
+            disabled="{{busy}}"
+          >{{L.k127}}</button>
+        </view>
+        <view wx:if="{{outgoing.status === 'requested'}}">
+          <view class="title">{{L.k128}}{{outgoing.memberLabel}}</view>
+          <view class="muted paragraph">{{L.k129}}</view>
+          <button
+            class="primary"
+            bindtap="confirm"
+            disabled="{{busy}}"
+          >{{L.k130}}</button>
+        </view>
+        <view
+          wx:if="{{outgoing.status === 'active'}}"
+          class="muted"
+        >{{L.k131}}{{outgoing.memberLabel}}</view>
+        <button
+          class="link spaced"
+          data-token="{{outgoing.token}}"
+          bindtap="revoke"
+          disabled="{{busy}}"
+        >{{outgoing.status === 'active' ? L.k132 : L.k133}}</button>
+      </block>
+      <block wx:else>
+        <view class="title">{{L.k134}}</view>
+        <view class="muted paragraph">{{L.k135}}</view>
+        <input
+          value="{{ownerLabel}}"
+          maxlength="12"
+          data-field="ownerLabel"
+          bindinput="field"
+          placeholder="{{L.k136}}"
+        />
+        <button
+          class="primary spaced"
+          bindtap="invite"
+          disabled="{{busy}}"
+        >{{L.k137}}</button>
+        <view
+          wx:if="{{outgoing}}"
+          class="small"
+        >{{L.k138}}{{outgoing.statusText}}</view>
+      </block>
+    </view>
+    <view class="section">
+      <text>{{L.k139}}</text>
+      <button
+        class="link"
+        bindtap="load"
+        disabled="{{busy}}"
+        loading="{{busy}}"
+      >{{L.k140}}</button>
+    </view>
+    <view wx:if="{{!incoming || incoming.status === 'expired' || incoming.status === 'revoked'}}" class="card muted">{{L.k141}}</view>
+    <view wx:else class="card">
+      <view class="row">
+        <view class="title">{{incoming.ownerLabel}}{{L.k123}}</view>
+        <text class="badge">{{incoming.statusText}}</text>
+      </view>
+      <view
+        wx:if="{{incoming.status === 'requested'}}"
+        class="muted paragraph"
+      >{{L.k142}}</view>
+      <button
+        class="link spaced"
+        data-token="{{incoming.token}}"
+        bindtap="revoke"
+        disabled="{{busy}}"
+      >{{incoming.status === 'active' ? L.k143 : L.k144}}</button>
+    </view>
+    <block wx:if="{{shared}}">
+      <view class="muted paragraph">{{shared.date}} {{L.k145}}</view>
+      <view class="small">{{L.k146}}{{shared.updatedText}}<view
+      >{{L.k147}}{{shared.checkedText}}{{L.k148}}</view></view>
+      <view wx:if="{{!shared.today.length}}" class="card muted">{{L.k149}}</view>
+      <view wx:for="{{shared.today}}" wx:key="index" class="card">
+        <view class="row">
+          <text class="time">{{item.time}}</text>
+          <text class="badge {{item.status}}">{{item.statusText}}</text>
+        </view>
+        <view class="title spaced">{{item.name}}</view>
+        <view class="muted">{{L.k42}} {{item.dose}}</view>
+      </view>
+      <view class="notice">{{L.k150}}</view>
+    </block>
+    <view class="footer">{{L.k151}}<view
+      bindtap="privacy"
+    >{{L.k152}}</view></view>
+  </block>
+</view>

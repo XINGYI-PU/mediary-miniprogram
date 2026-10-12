@@ -1,0 +1,846 @@
+.home-page {
+  padding-bottom: calc(156rpx + env(safe-area-inset-bottom));
+}
+.add-button {
+  width: 76rpx;
+  height: 76rpx;
+  line-height: 70rpx;
+  padding: 0;
+  background: #e8ecf2;
+  color: #24282e;
+  font-size: 48rpx;
+  font-weight: 400;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.hero {
+  background: #fff;
+  border-radius: 36rpx;
+  padding: 30rpx 32rpx 0;
+}
+.hero-title {
+  font-size: 32rpx;
+  font-weight: 650;
+}
+.hero-date {
+  font-size: 23rpx;
+  color: #81858c;
+}
+.hero-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 32rpx 0;
+}
+.hero-copy {
+  flex: 1;
+  min-width: 0;
+}
+.hero-caption {
+  font-size: 24rpx;
+  color: #747980;
+}
+.progress {
+  display: flex;
+  align-items: baseline;
+  margin: 6rpx 0;
+}
+.number {
+  font-size: 82rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -3rpx;
+}
+.total {
+  font-size: 36rpx;
+  color: #8b9097;
+}
+.hero-message {
+  font-size: 23rpx;
+  color: #6d737a;
+  line-height: 1.6;
+  margin-top: 12rpx;
+  max-width: 310rpx;
+}
+.hero-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-top: 1rpx solid #f0f1f3;
+  gap: 8rpx;
+}
+.hero-stats > view {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 23rpx;
+  color: #757a82;
+}
+.stat-number {
+  font-size: 26rpx;
+  font-weight: 650;
+  color: #292d33;
+}
+.stat-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.green {
+  background: #69bc45;
+}
+.blue {
+  background: #3478f6;
+}
+.gray {
+  background: #b2b7bf;
+}
+/* Two clipped semicircles avoid a dependency on conic-gradient support. */
+.activity-ring {
+  width: 210rpx;
+  height: 210rpx;
+  position: relative;
+  border-radius: 50%;
+  background: #edf4e9;
+  flex-shrink: 0;
+}
+.ring-half {
+  position: absolute;
+  top: 0;
+  width: 105rpx;
+  height: 210rpx;
+  overflow: hidden;
+}
+.ring-right {
+  right: 0;
+}
+.ring-left {
+  left: 0;
+}
+.ring-fill {
+  position: absolute;
+  top: 0;
+  width: 105rpx;
+  height: 210rpx;
+  background: #70bf44;
+}
+.ring-right .ring-fill {
+  left: -105rpx;
+  border-radius: 105rpx 0 0 105rpx;
+  transform-origin: right center;
+}
+.ring-left .ring-fill {
+  left: 105rpx;
+  border-radius: 0 105rpx 105rpx 0;
+  transform-origin: left center;
+}
+.ring-center {
+  position: absolute;
+  inset: 19rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.ring-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+}
+.percent {
+  font-size: 24rpx;
+  margin-left: 3rpx;
+}
+.ring-label {
+  font-size: 21rpx;
+  color: #787e84;
+  margin-top: 4rpx;
+}
+.medicine-row {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin-top: 26rpx;
+}
+.medicine-symbol {
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 26rpx;
+  background: #eef3ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pill-icon {
+  width: 21rpx;
+  height: 43rpx;
+  border: 3rpx solid #3478f6;
+  border-radius: 18rpx;
+  transform: rotate(40deg);
+  background: linear-gradient(to bottom, transparent 48%, #3478f6 48%, #3478f6 55%, #d0e0ff 55%);
+}
+.medicine-copy {
+  min-width: 0;
+}
+.medicine-copy .title {
+  margin-bottom: 6rpx;
+}
+.dose-card.taken .medicine-symbol {
+  background: #eff7ea;
+}
+.dose-card.taken .pill-icon {
+  border-color: #66a742;
+  background: linear-gradient(to bottom, transparent 48%, #66a742 48%, #66a742 55%, #d8ebcc 55%);
+}
+.notification {
+  margin-top: 32rpx;
+}
+.notification-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+.notification-dot {
+  width: 16rpx;
+  height: 16rpx;
+  background: #f4b441;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.notification > .primary,
+.notification > .secondary {
+  margin-top: 24rpx;
+}
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  padding: 12rpx 16rpx calc(12rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #eceef1;
+  z-index: 5;
+}
+.nav-item {
+  flex: 1;
+  background: transparent;
+  color: #858a92;
+  border-radius: 26rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 14rpx 0 8rpx;
+  line-height: 1.4;
+  font-size: 23rpx;
+  font-weight: 500;
+}
+.nav-item.selected {
+  color: #2464d7;
+  background: #f0f5ff;
+  font-weight: 650;
+}
+.nav-icon {
+  box-sizing: border-box;
+  position: relative;
+  width: 34rpx;
+  height: 34rpx;
+  color: inherit;
+}
+.nav-home {
+  border: 3rpx solid currentColor;
+  border-radius: 9rpx;
+}
+.nav-home::before {
+  content: '';
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  top: 5rpx;
+  left: 5rpx;
+}
+.nav-plan {
+  border: 3rpx solid currentColor;
+  border-radius: 7rpx;
+}
+.nav-plan::before,
+.nav-plan::after {
+  content: '';
+  position: absolute;
+  left: 5rpx;
+  right: 5rpx;
+  height: 3rpx;
+  background: currentColor;
+  top: 8rpx;
+}
+.nav-plan::after {
+  top: 18rpx;
+}
+.nav-history {
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+.nav-history::before {
+  content: '';
+  position: absolute;
+  width: 8rpx;
+  height: 10rpx;
+  left: 13rpx;
+  top: 5rpx;
+  border-left: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+}
+.plan-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  background: #f4f5f7;
+  border-radius: 40rpx 40rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.plan-header {
+  padding: 24rpx 32rpx;
+  flex-shrink: 0;
+}
+.plan-scroll {
+  height: 0;
+  flex: 1;
+  min-height: 0;
+}
+.plan-fields {
+  padding: 0 32rpx 32rpx;
+}
+.plan-footer {
+  padding: 16rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  flex-shrink: 0;
+  background: #f4f5f7;
+  border-top: 1rpx solid #e7e9ed;
+}
+.plan-footer.keyboard-open {
+  padding-bottom: 16rpx;
+}
+.plan-fields .label {
+  margin-top: 12rpx;
+}
+.plan-buttons {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+.plan-edit {
+  background: #eef3fe;
+  color: #245fce;
+  font-size: 25rpx;
+  padding: 0 24rpx;
+  flex: 1;
+}
+.plan-delete {
+  color: #ab453e;
+  background: #faf0ee;
+  font-size: 25rpx;
+  padding: 0 24rpx;
+  flex: 1;
+}
+.plan-field {
+  padding: 12rpx 0 20rpx;
+}
+@media (max-width: 350px) {
+  .hero {
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+  }
+  .activity-ring {
+    width: 190rpx;
+    height: 190rpx;
+  }
+  .ring-half,
+  .ring-fill {
+    width: 95rpx;
+    height: 190rpx;
+  }
+  .ring-right .ring-fill {
+    left: -95rpx;
+  }
+  .ring-left .ring-fill {
+    left: 95rpx;
+  }
+  .hero-message {
+    font-size: 22rpx;
+  }
+  .hero-stats > view {
+    font-size: 21rpx;
+  }
+}
+
+/* Four navigation items and longer English/Korean labels can wrap. */
+.nav-item {
+  min-width: 0;
+  font-size: 22rpx;
+  padding-left: 4rpx;
+  padding-right: 4rpx;
+}
+.bottom-nav {
+  align-items: stretch;
+}
+.nav-item > text {
+  white-space: normal;
+  line-height: 1.4;
+}
+.nav-me::before {
+  content: '';
+  position: absolute;
+  left: 10rpx;
+  top: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+.nav-me::after {
+  content: '';
+  position: absolute;
+  left: 3rpx;
+  bottom: 0;
+  width: 26rpx;
+  height: 12rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 16rpx 16rpx 4rpx 4rpx;
+}
+.language-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rpx;
+  width: 100%;
+  background: #f4f5f7;
+  padding: 22rpx 24rpx;
+  margin-top: 16rpx;
+  text-align: left;
+  line-height: 1.5;
+  border-radius: 22rpx;
+}
+.settings-link {
+  background: transparent;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 24rpx 12rpx;
+  color: #245fce;
+}
+.danger {
+  color: #ab453e;
+}
+.hero-stats > view {
+  flex-wrap: wrap;
+  flex: 1;
+}
+.hero-stats .stat-number {
+  margin-left: 4rpx;
+}
+.notification .row {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.plan-header .title {
+  flex: 1;
+  min-width: 0;
+}
+.plan-header .link {
+  flex-shrink: 0;
+}
+
+.plan-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 180rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  font-family: inherit;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+.med-note {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #666e78;
+  background: #f4f5f7;
+  border-radius: 18rpx;
+  padding: 20rpx;
+  margin-top: 18rpx;
+}
+
+.slot-intro {
+  padding: 8rpx 8rpx 0;
+}
+.slot-clock {
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #24282e;
+}
+.slot-label {
+  font-size: 26rpx;
+  color: #3266bc;
+  margin-bottom: 8rpx;
+}
+.slot-card > .small {
+  margin-top: 14rpx;
+}
+.slot-medicine {
+  border-top: 1rpx solid #e9ecf1;
+  margin-top: 26rpx;
+  padding-top: 26rpx;
+}
+.slot-drug {
+  flex: 1;
+  min-width: 0;
+}
+.slot-drug .title {
+  overflow-wrap: break-word;
+}
+.slot-presets {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+.slot-presets button {
+  flex: 1;
+  background: #e8ecf2;
+  color: #647084;
+  font-size: 24rpx;
+  line-height: 1.5;
+  padding: 16rpx 12rpx;
+  border-radius: 18rpx;
+}
+.slot-presets button.selected {
+  background: #e4edff;
+  color: #245fce;
+  font-weight: 650;
+}
+.slot-time-input {
+  margin-bottom: 20rpx;
+}
+.course-fields {
+  margin-top: 24rpx;
+}
+
+/* Keep native button widths and long labels inside their flex cells. */
+.plan-buttons,
+.slot-card .actions,
+.slot-presets {
+  align-items: stretch;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.plan-buttons button,
+.slot-card .actions button,
+.slot-presets button {
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  padding: 20rpx 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slot-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.slot-header {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  row-gap: 16rpx;
+}
+.slot-heading {
+  min-width: 0;
+  flex: 1 1 180rpx;
+}
+.slot-header .badge {
+  box-sizing: border-box;
+  white-space: normal;
+  line-height: 1.5;
+  max-width: 100%;
+}
+.slot-clock {
+  white-space: nowrap;
+}
+.slot-drug-row {
+  align-items: flex-start;
+  min-width: 0;
+}
+.slot-drug-row switch {
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+.slot-drug .title,
+.slot-drug .muted,
+.slot-card .small,
+.slot-card .med-note {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.slot-card .med-note {
+  white-space: pre-wrap;
+}
+.slot-card > .secondary {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 24rpx;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+  padding: 22rpx 16rpx;
+}
+.slot-section {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.slot-section > text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+.slot-section > .link {
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 4rpx 8rpx;
+}
+.plan-fields > .secondary,
+.plan-footer > .primary {
+  box-sizing: border-box;
+  width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 22rpx 16rpx;
+}
+.plan-fields .time-input {
+  min-width: 0;
+  gap: 12rpx;
+  align-items: center;
+}
+.plan-fields .time-input picker {
+  min-width: 0;
+  word-break: break-word;
+  line-height: 1.5;
+}
+.plan-fields .time-input > .link {
+  flex-shrink: 0;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 14rpx 8rpx;
+}
+@media (max-width: 350px) {
+  .plan-buttons {
+    flex-direction: column;
+  }
+  .plan-buttons button {
+    width: 100%;
+    flex: auto;
+  }
+  .slot-header .badge {
+    max-width: 100%;
+  }
+}
+.group-drug-card {
+  margin-top: 28rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e1e5ec;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.group-drug-heading {
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+.group-drug-heading .title {
+  flex: 1;
+  min-width: 0;
+}
+.group-drug-card .course-fields {
+  margin-top: 24rpx;
+}
+.group-drug-card input,
+.group-drug-card textarea,
+.group-drug-card .time-input {
+  background: #f4f5f7;
+}
+.group-add-drug {
+  margin-top: 24rpx;
+  width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 22rpx 16rpx;
+}
+
+.history-hint {
+  padding: 0 8rpx;
+  margin-bottom: 16rpx;
+}
+.history-date {
+  font-weight: 650;
+  font-size: 30rpx;
+  color: #424b58;
+}
+.today-slot .slot-drug-row,
+.history-slot .slot-drug-row {
+  flex-wrap: wrap;
+  row-gap: 12rpx;
+}
+.today-slot .slot-drug,
+.history-slot .slot-drug {
+  flex: 1 1 180rpx;
+}
+.today-slot .slot-drug-row .badge,
+.history-slot .slot-drug-row .badge {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+}
+.history-slot .slot-heading > .small {
+  margin-bottom: 8rpx;
+}
+.history-slot .slot-medicine > .small {
+  margin-top: 12rpx;
+}
+.inactive-slot .slot-drug-row {
+  align-items: flex-start;
+}
+
+.slot-record-actions {
+  padding-top: 24rpx;
+  border-top: 1rpx solid #e9ecf1;
+}
+
+.add-plan-entry {
+  text-align: right;
+}
+.section.add-plan-section {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+.section.add-plan-section > text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+.section.add-plan-section > .add-plan-entry {
+  align-self: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  max-width: 48%;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.slot-manage-actions {
+  padding-top: 24rpx;
+  border-top: 1rpx solid #e9ecf1;
+}
+
+.error.error-banner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid #f4d5cc;
+  border-radius: 24rpx;
+}
+.error-symbol {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #ffe0d8;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+.error-banner .error-message {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  line-height: 1.6;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.error.error-banner > .error-retry {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  max-width: 38%;
+  height: auto;
+  min-height: 64rpx;
+  margin: 0;
+  padding: 14rpx 20rpx;
+  background: #ffffff;
+  color: #a43e32;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty .empty-add-plan {
+  box-sizing: border-box;
+  width: 360rpx;
+  max-width: 100%;
+  margin: 28rpx auto 0;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-version {
+  text-align: center;
+  margin: 24rpx 0;
+}

@@ -1,0 +1,7 @@
+node_modules/
+**/node_modules/
+mobile/
+tmp/
+publish/
+project.private.config.json
+**/package-lock.json

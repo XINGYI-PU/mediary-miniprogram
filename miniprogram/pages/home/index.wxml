@@ -1,0 +1,681 @@
+<view wx:if="{{showSubscribe}}" class="overlay">
+  <view class="sheet">
+    <view class="title">{{L.k0}}</view>
+    <view class="muted paragraph">{{demo ? L.k1 : longterm ? L.k2 : L.k3}}</view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button
+      wx:if="{{!demo}}"
+      class="primary"
+      bindtap="subscribe"
+      disabled="{{busy}}"
+      loading="{{busy}}"
+    >{{longterm ? L.k4 : L.k5}}</button>
+    <button
+      class="link"
+      bindtap="closeSubscribe"
+      disabled="{{busy}}"
+    >{{demo ? L.k6 : L.k7}}</button>
+  </view>
+</view>
+<view class="page home-page">
+  <view class="eyebrow">{{L.k8}}</view>
+  <view class="heading">
+    <text>{{tab === 'me' ? L.k9 : tab === 'plans' ? L.k10 : tab === 'history' ? L.k11 : L.k12}}</text>
+  </view>
+  <view wx:if="{{!consent && tab !== 'me'}}" class="card welcome">
+    <view class="title">{{L.k14}}</view>
+    <view class="muted paragraph">{{L.k15}}</view>
+    <button class="link" bindtap="privacy">{{L.k16}}</button>
+    <button class="primary" bindtap="agree">{{L.k17}}</button>
+  </view>
+
+  <view wx:if="{{error && !showForm && !showSubscribe}}" class="error error-banner">
+    <view class="error-symbol" aria-hidden="{{true}}">!</view>
+    <text class="error-message">{{error}}</text>
+    <button
+      class="error-retry"
+      bindtap="load"
+      disabled="{{busy}}"
+    >{{L.k26}}</button>
+  </view>
+  <block wx:if="{{tab === 'me'}}">
+    <view class="card">
+      <view class="title">{{L.k18}}</view>
+      <view class="muted paragraph">{{L.k19}}</view>
+      <button class="language-option" data-language="system" bindtap="chooseLanguage">
+        <text>{{L.k20}}</text>
+        <text>{{languagePreference === 'system' ? '✓' : ''}}</text>
+      </button>
+      <button class="language-option" data-language="zh" bindtap="chooseLanguage">
+        <text>{{L.k21}}</text>
+        <text>{{languagePreference === 'zh' ? '✓' : ''}}</text>
+      </button>
+      <button class="language-option" data-language="en" bindtap="chooseLanguage">
+        <text>English</text>
+        <text>{{languagePreference === 'en' ? '✓' : ''}}</text>
+      </button>
+      <button class="language-option" data-language="ko" bindtap="chooseLanguage">
+        <text>한국어</text>
+        <text>{{languagePreference === 'ko' ? '✓' : ''}}</text>
+      </button>
+      <view class="small">{{L.k22}}</view>
+    </view>
+    <view class="card">
+      <button class="settings-link" bindtap="privacy">{{L.k23}}</button>
+      <button
+        wx:if="{{consent}}"
+        class="settings-link danger"
+        bindtap="clear"
+        disabled="{{busy || clearingData}}"
+        loading="{{clearingData}}"
+      >{{L.k24}}</button>
+    </view>
+    <view class="small app-version">{{L.app_version}} {{appVersion}}</view>
+  </block>
+  <block wx:if="{{consent && tab !== 'me'}}">
+    <view wx:if="{{demo}}" class="notice">{{L.k25}}</view>
+
+    <view wx:if="{{!loaded && busy}}" class="empty">{{L.k27}}</view>
+    <block wx:if="{{tab === 'today'}}">
+      <view class="hero">
+        <view class="row">
+          <view class="hero-title">{{L.k28}}</view>
+          <text class="hero-date">{{date || L.k29}}</text>
+        </view>
+        <view class="hero-body">
+          <view class="hero-copy">
+            <view class="hero-caption">{{L.k30}}</view>
+            <view class="progress">
+              <text class="number">{{done}}</text>
+              <text class="total"> / {{today.length}}</text>
+            </view>
+            <view class="hero-message">{{!today.length ? L.k31 : done === today.length ? L.k32 : L.k33}}</view>
+          </view>
+          <view class="activity-ring">
+            <view class="ring-half ring-right">
+              <view
+                class="ring-fill"
+                style="transform: rotate({{progressRight}}deg);"
+              ></view>
+            </view>
+            <view class="ring-half ring-left">
+              <view
+                class="ring-fill"
+                style="transform: rotate({{progressLeft}}deg);"
+              ></view>
+            </view>
+            <view class="ring-center">
+              <text class="ring-value">{{completion}}<text
+                class="percent"
+              >%</text></text>
+              <text class="ring-label">{{L.k34}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="hero-stats">
+          <view>
+            <text class="stat-dot green"></text>
+            <text>{{L.k35}}</text>
+            <text class="stat-number">{{done}}</text>
+          </view>
+          <view>
+            <text class="stat-dot blue"></text>
+            <text>{{L.k36}}</text>
+            <text class="stat-number">{{pendingCount}}</text>
+          </view>
+          <view>
+            <text class="stat-dot gray"></text>
+            <text>{{L.k37}}</text>
+            <text class="stat-number">{{skippedCount}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="section add-plan-section">
+        <text>{{L.k38}}</text>
+        <button
+          wx:if="{{today.length > 0}}"
+          class="link add-plan-entry"
+          bindtap="openForm"
+          disabled="{{busy}}"
+        >{{L.k39}}</button>
+      </view>
+      <view wx:if="{{!today.length}}" class="card empty">
+        <view class="empty-icon">✚</view>
+        <view class="title">{{L.k40}}</view>
+        <view class="muted">{{L.k41}}</view>
+        <button
+          class="primary empty-add-plan"
+          bindtap="openForm"
+          disabled="{{busy}}"
+        >{{L.k13}}</button>
+      </view>
+      <view
+        wx:for="{{todaySlots}}"
+        wx:for-item="slot"
+        wx:key="time"
+        class="card slot-card today-slot"
+      >
+        <view class="row slot-header">
+          <view class="slot-heading">
+            <view class="slot-clock">{{slot.time}}</view>
+          </view>
+          <text class="badge">{{slot.statusText}}</text>
+        </view>
+        <view
+          class="small"
+        >{{L.slots_count}} {{slot.medicines.length}} · {{L.slots_localTime}}</view>
+        <view
+          wx:for="{{slot.medicines}}"
+          wx:for-item="medicine"
+          wx:key="id"
+          class="slot-medicine {{medicine.status}}"
+        >
+          <view class="row slot-drug-row">
+            <view class="slot-drug">
+              <view class="title">{{medicine.name}}</view>
+              <view class="muted">{{L.k42}} {{medicine.dose}}</view>
+            </view>
+            <text class="badge {{medicine.status}}">{{medicine.statusText}}</text>
+          </view>
+          <view
+            wx:if="{{medicine.note}}"
+            class="med-note"
+          >{{medicine.note}}</view>
+        </view>
+        <view wx:if="{{slot.pending > 0}}" class="actions slot-record-actions">
+          <button
+            class="primary"
+            data-time="{{slot.time}}"
+            data-status="taken"
+            bindtap="markSlot"
+            disabled="{{busy || markingSlot}}"
+          >{{L.k43}}</button>
+          <button
+            class="secondary"
+            data-time="{{slot.time}}"
+            data-status="skipped"
+            bindtap="markSlot"
+            disabled="{{busy || markingSlot}}"
+          >{{L.k44}}</button>
+        </view>
+      </view>
+    </block>
+    <block wx:if="{{tab === 'plans'}}">
+      <view class="slot-intro">
+        <view class="title">{{L.slots_title}}</view>
+        <view class="small">{{L.slots_hint}}</view>
+      </view>
+      <view class="section slot-section add-plan-section">
+        <text>{{L.slots_schedule}}</text>
+        <button
+          wx:if="{{plans.length > 0}}"
+          class="link add-plan-entry"
+          bindtap="openForm"
+          disabled="{{busy}}"
+        >{{L.k49}}</button>
+      </view>
+      <view wx:if="{{!plans.length}}" class="card empty">
+        <view>{{L.k50}}</view>
+        <button
+          class="primary empty-add-plan"
+          bindtap="openForm"
+          disabled="{{busy}}"
+        >{{L.k13}}</button>
+      </view>
+      <view
+        wx:for="{{planSlots}}"
+        wx:key="time"
+        wx:for-item="slot"
+        class="card slot-card"
+      >
+        <view class="row slot-header">
+          <view class="slot-heading">
+            <view class="slot-clock">{{slot.time}}</view>
+          </view>
+          <text class="badge">{{slot.statusText}}</text>
+        </view>
+        <view
+          class="small"
+        >{{L.slots_count}} {{slot.medicines.length}} · {{L.slots_localTime}}</view>
+        <view
+          wx:for="{{slot.medicines}}"
+          wx:key="id"
+          wx:for-item="medicine"
+          class="slot-medicine"
+        >
+          <view class="row slot-drug-row">
+            <view class="slot-drug">
+              <view class="title">{{medicine.name}}</view>
+              <view class="muted">{{L.k42}} {{medicine.dose}}</view>
+            </view>
+          </view>
+          <view wx:if="{{medicine.courseText}}" class="small">{{medicine.courseText}}</view>
+          <view class="small">{{medicine.statusText}}</view>
+          <view
+            wx:if="{{medicine.note}}"
+            class="med-note"
+          >{{medicine.note}}</view>
+        </view>
+        <view wx:if="{{slot.pending > 0}}" class="actions slot-record-actions">
+          <button
+            class="primary"
+            data-time="{{slot.time}}"
+            data-status="taken"
+            bindtap="markSlot"
+            disabled="{{busy || markingSlot}}"
+          >{{L.k43}}</button>
+          <button
+            class="secondary"
+            data-time="{{slot.time}}"
+            data-status="skipped"
+            bindtap="markSlot"
+            disabled="{{busy || markingSlot}}"
+          >{{L.k44}}</button>
+        </view>
+        <view class="plan-buttons slot-manage-actions">
+          <button
+            class="plan-edit"
+            data-time="{{slot.time}}"
+            data-scope="active"
+            bindtap="editSlot"
+            disabled="{{busy || groupLocked}}"
+          >{{L.k53}}</button>
+          <button
+            class="plan-delete"
+            data-time="{{slot.time}}"
+            data-scope="active"
+            bindtap="deleteSlot"
+            disabled="{{busy || groupLocked}}"
+          >{{L.k54}}</button>
+        </view>
+      </view>
+      <view wx:if="{{otherSlots.length}}" class="section">{{L.slots_inactive}}</view>
+      <view
+        wx:for="{{otherSlots}}"
+        wx:for-item="slot"
+        wx:key="time"
+        class="card slot-card inactive-slot"
+      >
+        <view class="row slot-header">
+          <view class="slot-heading">
+            <view class="slot-clock">{{slot.time}}</view>
+          </view>
+          <text class="badge">{{L.slots_inactive}}</text>
+        </view>
+        <view
+          class="small"
+        >{{L.slots_count}} {{slot.medicines.length}} · {{L.slots_localTime}}</view>
+        <view
+          wx:for="{{slot.medicines}}"
+          wx:for-item="medicine"
+          wx:key="id"
+          class="slot-medicine"
+        >
+          <view class="row slot-drug-row">
+            <view class="slot-drug">
+              <view class="title">{{medicine.name}}</view>
+              <view class="muted">{{L.k42}} {{medicine.dose}}</view>
+            </view>
+          </view>
+          <view class="small">{{medicine.statusText}}</view>
+          <view wx:if="{{medicine.courseText}}" class="small">{{medicine.courseText}}</view>
+          <view
+            wx:if="{{medicine.note}}"
+            class="med-note"
+          >{{medicine.note}}</view>
+        </view>
+        <view class="plan-buttons slot-manage-actions">
+          <button
+            class="plan-edit"
+            data-time="{{slot.time}}"
+            data-scope="other"
+            bindtap="editSlot"
+            disabled="{{busy || groupLocked}}"
+          >{{L.k53}}</button>
+          <button
+            class="plan-delete"
+            data-time="{{slot.time}}"
+            data-scope="other"
+            bindtap="deleteSlot"
+            disabled="{{busy || groupLocked}}"
+          >{{L.k54}}</button>
+        </view>
+      </view>
+      <view class="card">
+        <view class="title">{{L.k45}}</view>
+        <view class="muted paragraph">{{L.k46}}</view>
+        <button class="secondary" bindtap="family">{{L.k47}}</button>
+      </view>
+    </block>
+    <block wx:if="{{tab === 'history'}}">
+      <view class="section">{{L.k56}}</view>
+      <view class="small history-hint">{{L.history_timeHint}}</view>
+      <view
+        wx:if="{{!records.length}}"
+        class="card empty"
+      >{{L.k57}}</view>
+      <block wx:for="{{historyDays}}" wx:for-item="day" wx:key="date">
+        <view class="section history-date">{{day.date}}</view>
+        <view
+          wx:for="{{day.slots}}"
+          wx:for-item="slot"
+          wx:key="time"
+          class="card slot-card history-slot"
+        >
+          <view class="row slot-header">
+            <view class="slot-heading">
+              <view class="small">{{L.k58}}</view>
+              <view class="slot-clock">{{slot.time}}</view>
+            </view>
+            <text class="badge">{{slot.statusText}}</text>
+          </view>
+          <view class="small">{{L.slots_count}} {{slot.medicines.length}}</view>
+          <view
+            wx:for="{{slot.medicines}}"
+            wx:for-item="medicine"
+            wx:key="id"
+            class="slot-medicine"
+          >
+            <view class="row slot-drug-row">
+              <view class="slot-drug">
+                <view class="title">{{medicine.name}}</view>
+                <view class="muted">{{L.k42}} {{medicine.dose}}</view>
+              </view>
+              <text class="badge {{medicine.status}}">{{medicine.statusText}}</text>
+            </view>
+            <view class="small">{{L.k59}} {{medicine.actualTime}}</view>
+            <view
+              wx:if="{{medicine.note}}"
+              class="med-note"
+            >{{medicine.note}}</view>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view class="card notification">
+      <view class="row">
+        <view class="title notification-title"><text
+          class="notification-dot"
+        ></text>{{L.k60}}</view>
+        <text class="badge">{{reminderText}}</text>
+      </view>
+      <view class="muted paragraph">{{longterm ? L.k61 : L.k62}}</view>
+      <view
+        wx:if="{{reminder.status === 'pending'}}"
+        class="small"
+      >{{L.k63}}{{reminder.date}} {{reminder.time}} · {{reminder.name}}</view>
+      <button
+        wx:if="{{reminder.status !== 'pending' && reminder.status !== 'sending'}}"
+        class="primary"
+        bindtap="subscribe"
+        disabled="{{busy}}"
+      >{{longterm ? L.k4 : L.k5}}</button>
+      <button
+        wx:else
+        class="secondary"
+        bindtap="cancel"
+        disabled="{{busy}}"
+      >{{L.k64}}</button>
+    </view>
+    <view class="footer">{{L.k65}}<view>{{L.k66}}</view></view>
+  </block>
+</view>
+<view wx:if="{{!showForm && !showSubscribe}}" class="bottom-nav">
+  <button class="nav-item {{tab === 'today' ? 'selected' : ''}}" data-tab="today" bindtap="switchTab">
+    <view class="nav-icon nav-home"></view>
+    <text>{{L.navToday}}</text>
+  </button>
+  <button class="nav-item {{tab === 'plans' ? 'selected' : ''}}" data-tab="plans" bindtap="switchTab">
+    <view class="nav-icon nav-plan"></view>
+    <text>{{L.navPlans}}</text>
+  </button>
+  <button class="nav-item {{tab === 'history' ? 'selected' : ''}}" data-tab="history" bindtap="switchTab">
+    <view class="nav-icon nav-history"></view>
+    <text>{{L.navHistory}}</text>
+  </button>
+  <button class="nav-item {{tab === 'me' ? 'selected' : ''}}" data-tab="me" bindtap="switchTab">
+    <view class="nav-icon nav-me"></view>
+    <text>{{L.k9}}</text>
+  </button>
+</view>
+<view
+  wx:if="{{showForm}}"
+  class="overlay"
+  style="bottom: {{keyboardHeight || 0}}px;"
+>
+  <view class="plan-sheet" style="height: {{formHeight}}px;">
+    <view class="row plan-header">
+      <view class="title">{{editingSlot ? L.slot_editTitle : editingId ? L.k67 : L.group_title}}</view>
+      <button
+        class="link"
+        bindtap="closeForm"
+        disabled="{{busy || groupLocked}}"
+      >{{L.k68}}</button>
+    </view>
+    <scroll-view
+      class="plan-scroll"
+      scroll-y="{{true}}"
+      scroll-top="{{formScrollTop}}"
+      scroll-with-animation="{{true}}"
+    >
+      <view class="plan-fields">
+        <button
+          wx:if="{{!editingId && !editingSlot}}"
+          class="secondary"
+          bindtap="importPrescription"
+          disabled="{{busy || groupLocked}}"
+        >{{L.rx_entry}}</button>
+        <view class="muted paragraph">{{editingSlot ? L.slot_editHint : editingId ? L.k69 : L.group_hint}}</view>
+        <view wx:if="{{editReminderWarning}}" class="notice">{{L.k70}}</view>
+        <view wx:if="{{editingPaused}}" class="notice">{{L.k71}}</view>
+        <view class="label">{{editingId ? L.k76 : L.group_time}}</view>
+        <view class="small">{{L.slots_localTime}}</view>
+        <view wx:for="{{times}}" wx:key="index" class="row time-input">
+          <picker
+            mode="time"
+            value="{{item || '12:00'}}"
+            data-index="{{index}}"
+            bindchange="time"
+            disabled="{{busy || groupLocked}}"
+          >
+            <view>{{item || L.rx_pickTime}}　⌄</view>
+          </picker>
+          <button
+            wx:if="{{editingId && times.length > 1}}"
+            class="link"
+            data-index="{{index}}"
+            bindtap="removeTime"
+            disabled="{{busy}}"
+          >{{L.k77}}</button>
+        </view>
+        <button
+          class="secondary"
+          bindtap="addTime"
+          wx:if="{{editingId && times.length < 6}}"
+          disabled="{{busy}}"
+        >{{L.k78}}</button>
+        <block wx:if="{{!editingId}}">
+          <block
+            wx:for="{{medicines}}"
+            wx:for-item="medicine"
+            wx:for-index="medicineIndex"
+            wx:key="key"
+          >
+            <view class="group-drug-card">
+              <view class="row group-drug-heading">
+                <view class="title">{{L.group_drug}} {{medicineIndex + 1}}</view>
+                <button
+                  wx:if="{{medicines.length > 1}}"
+                  class="link danger"
+                  data-key="{{medicine.key}}"
+                  bindtap="removeMedicine"
+                  disabled="{{busy || groupLocked}}"
+                >{{L.k77}}</button>
+              </view>
+              <view id="field-drug{{medicine.key}}_name" class="plan-field">
+                <view class="label">{{L.k72}}</view>
+                <input
+                  maxlength="20"
+                  placeholder="{{L.k73}}"
+                  value="{{medicine.name}}"
+                  data-key="{{medicine.key}}"
+                  data-property="name"
+                  data-field="drug{{medicine.key}}_name"
+                  bindinput="medicineField"
+                  bindfocus="inputFocused"
+                  bindblur="inputBlurred"
+                  bindkeyboardheightchange="keyboardChanged"
+                  adjust-position="{{false}}"
+                  cursor-spacing="24"
+                  confirm-type="done"
+                  bindconfirm="dismissKeyboard"
+                  disabled="{{busy || groupLocked}}"
+                />
+              </view>
+              <view id="field-drug{{medicine.key}}_dose" class="plan-field">
+                <view class="label">{{L.k74}}</view>
+                <input
+                  maxlength="20"
+                  placeholder="{{L.k75}}"
+                  value="{{medicine.dose}}"
+                  data-key="{{medicine.key}}"
+                  data-property="dose"
+                  data-field="drug{{medicine.key}}_dose"
+                  bindinput="medicineField"
+                  bindfocus="inputFocused"
+                  bindblur="inputBlurred"
+                  bindkeyboardheightchange="keyboardChanged"
+                  adjust-position="{{false}}"
+                  cursor-spacing="24"
+                  confirm-type="done"
+                  bindconfirm="dismissKeyboard"
+                  disabled="{{busy || groupLocked}}"
+                />
+              </view>
+            </view>
+          </block>
+          <button
+            class="secondary group-add-drug"
+            bindtap="addMedicine"
+            disabled="{{busy || groupLocked || medicines.length >= 20}}"
+          >{{L.group_add}}</button>
+        </block>
+        <block wx:else>
+          <view id="field-name" class="plan-field">
+            <view class="label">{{L.k72}}</view>
+            <input
+              maxlength="20"
+              placeholder="{{L.k73}}"
+              value="{{name}}"
+              data-field="name"
+              bindinput="field"
+              bindfocus="inputFocused"
+              bindblur="inputBlurred"
+              bindkeyboardheightchange="keyboardChanged"
+              adjust-position="{{false}}"
+              cursor-spacing="24"
+              confirm-type="done"
+              bindconfirm="dismissKeyboard"
+              disabled="{{busy}}"
+            />
+          </view>
+          <view id="field-dose" class="plan-field">
+            <view class="label">{{L.k74}}</view>
+            <input
+              maxlength="20"
+              placeholder="{{L.k75}}"
+              value="{{dose}}"
+              data-field="dose"
+              bindinput="field"
+              bindfocus="inputFocused"
+              bindblur="inputBlurred"
+              bindkeyboardheightchange="keyboardChanged"
+              adjust-position="{{false}}"
+              cursor-spacing="24"
+              confirm-type="done"
+              bindconfirm="dismissKeyboard"
+              disabled="{{busy}}"
+            />
+          </view>
+        </block>
+        <view class="course-fields">
+          <view
+            wx:if="{{editingSlot && (slotMixedFields.startDate || slotMixedFields.endDate || slotMixedFields.note)}}"
+            class="notice"
+          >{{L.slot_mixedHint}}</view>
+          <view wx:if="{{!editingId && !editingSlot}}" class="small">{{L.group_sharedFields}}</view>
+          <view wx:if="{{editingSlot}}" class="small">{{L.slot_sharedEdit}}</view>
+          <view class="small">{{L.course_optional}}</view>
+          <view class="label">{{L.course_startDate}}</view>
+          <view class="row time-input">
+            <picker
+              mode="date"
+              value="{{startDate}}"
+              data-field="startDate"
+              bindchange="field"
+              disabled="{{busy || groupLocked}}"
+            >
+              <view>{{startDate || (editingSlot && slotMixedFields.startDate && !slotSharedTouched.startDate ? L.slot_keepOriginal : L.course_noStart)}}</view>
+            </picker>
+            <button
+              wx:if="{{startDate || (editingSlot && slotMixedFields.startDate)}}"
+              class="link"
+              data-field="startDate"
+              bindtap="clearDate"
+              disabled="{{busy || groupLocked}}"
+            >{{L.course_clearDate}}</button>
+          </view>
+          <view class="label">{{L.course_endDate}}</view>
+          <view class="row time-input">
+            <picker
+              mode="date"
+              value="{{endDate}}"
+              data-field="endDate"
+              bindchange="field"
+              disabled="{{busy || groupLocked}}"
+            >
+              <view>{{endDate || (editingSlot && slotMixedFields.endDate && !slotSharedTouched.endDate ? L.slot_keepOriginal : L.course_noEnd)}}</view>
+            </picker>
+            <button
+              wx:if="{{endDate || (editingSlot && slotMixedFields.endDate)}}"
+              class="link"
+              data-field="endDate"
+              bindtap="clearDate"
+              disabled="{{busy || groupLocked}}"
+            >{{L.course_clearDate}}</button>
+          </view>
+          <view id="field-note" class="plan-field">
+            <view class="label">{{L.course_note}}</view>
+            <textarea
+              value="{{note}}"
+              data-field="note"
+              maxlength="200"
+              placeholder="{{editingSlot && slotMixedFields.note && !slotSharedTouched.note ? L.slot_keepOriginal : L.course_noteHint}}"
+              bindinput="field"
+              bindfocus="inputFocused"
+              bindblur="inputBlurred"
+              bindkeyboardheightchange="keyboardChanged"
+              adjust-position="{{false}}"
+              cursor-spacing="24"
+              fixed="{{true}}"
+              disabled="{{busy || groupLocked}}"
+            />
+          </view>
+        </view>
+        <view class="muted paragraph">{{L.k79}}</view>
+        <view wx:if="{{groupLocked && !busy}}" class="notice">{{L.group_retryHint}}</view>
+        <view wx:if="{{error}}" class="error">{{error}}</view>
+      </view>
+    </scroll-view>
+    <view class="plan-footer {{keyboardHeight ? 'keyboard-open' : ''}}">
+      <button
+        class="primary"
+        bindtap="save"
+        loading="{{busy}}"
+        disabled="{{busy}}"
+      >{{editingId ? L.k80 : groupLocked ? L.group_retry : editingSlot ? L.slot_save : L.group_save}}<text
+        wx:if="{{!editingId && !groupLocked}}"
+      > ({{medicines.length}})</text></button>
+    </view>
+  </view>
+</view>

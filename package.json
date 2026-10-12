@@ -1,0 +1,20 @@
+{
+  "name": "medi-diary-miniprogram",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "format": "node scripts/format.js",
+    "format:check": "node scripts/format.js --check",
+    "sync:domain": "node scripts/sync.js"
+  },
+  "description": "A trilingual, time-based medication diary for WeChat Mini Programs.",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10",
+    "@prettier/plugin-xml": "3.4.2"
+  }
+}

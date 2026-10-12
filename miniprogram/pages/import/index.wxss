@@ -1,0 +1,189 @@
+.source-image {
+  width: 100%;
+  margin-top: 24rpx;
+  border-radius: 20rpx;
+}
+.spaced {
+  margin-top: 24rpx;
+}
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 180rpx;
+  background: #f4f5f7;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  font-family: inherit;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+.ocr-text {
+  height: 520rpx;
+}
+.evidence {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #f4f5f7;
+  padding: 22rpx;
+  border-radius: 18rpx;
+  margin: 22rpx 0;
+  line-height: 1.8;
+}
+.ack {
+  display: block;
+  margin: 30rpx 0;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+.card input {
+  background: #f4f5f7;
+}
+.time-input {
+  background: #f4f5f7;
+}
+.summary-row {
+  border-bottom: 1rpx solid #e8ebef;
+  padding: 24rpx 0;
+  word-break: break-word;
+}
+.heading {
+  font-size: 44rpx;
+}
+.page {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.schedule-intro {
+  padding: 8rpx 8rpx 0;
+}
+.import-slot {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.import-slot-header {
+  align-items: flex-start;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+.import-slot-time {
+  flex: 1;
+  min-width: 0;
+}
+.import-slot-time .label {
+  margin-top: 0;
+}
+.import-clock {
+  font-size: 44rpx;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #245fce;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.import-choice {
+  display: flex;
+  gap: 14rpx;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #e8ebef;
+}
+.import-choice checkbox {
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+.import-choice-copy {
+  flex: 1;
+  min-width: 0;
+}
+.import-choice-copy .title,
+.import-choice-copy .muted,
+.import-slot .small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.import-medicine {
+  border-top: 1rpx solid #e8ebef;
+  margin-top: 20rpx;
+  padding-top: 24rpx;
+}
+.import-medicine > .row {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.import-medicine .badge {
+  white-space: normal;
+  line-height: 1.5;
+}
+.import-medicine .row > .title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.import-slot .time-input {
+  gap: 12rpx;
+  min-width: 0;
+}
+.import-slot .time-input picker {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.5;
+}
+.import-slot .time-input button {
+  flex-shrink: 0;
+  white-space: normal;
+  line-height: 1.5;
+}
+.import-save,
+.page > .secondary {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 22rpx 16rpx;
+}
+.import-summary .title {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.import-medicine .import-choice {
+  border-top: 0;
+  padding-top: 0;
+}
+.import-choice-copy .badge {
+  display: inline-block;
+  margin-top: 12rpx;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.import-shared-fields {
+  margin-top: 24rpx;
+}
+.import-shared-fields .time-input {
+  gap: 12rpx;
+  min-width: 0;
+}
+.import-shared-fields .time-input picker {
+  min-width: 0;
+  line-height: 1.5;
+}
+.import-shared-fields .time-input button {
+  flex-shrink: 0;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.import-slot > .group-add-drug {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin-top: 24rpx;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 22rpx 16rpx;
+}

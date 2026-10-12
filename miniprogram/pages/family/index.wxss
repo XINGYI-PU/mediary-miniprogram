@@ -1,0 +1,12 @@
+.spaced {
+  margin-top: 24rpx;
+}
+.card input {
+  background: #f4f5f7;
+}
+.card .title {
+  min-width: 0;
+}
+.row {
+  align-items: flex-start;
+}
