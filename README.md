@@ -127,4 +127,4 @@ Edit shared rules in `cloudfunctions/api/domain.js`, run `npm run sync:domain` t
 
 ## License
 
-The WeChat Mini Program, cloud functions, tests and build tools use the [MIT License](LICENSE). Mediary for Android is closed source. Public APK downloads grant no license to the Android source code.
+The WeChat Mini Program, cloud functions, tests and build tools use the [MIT License](LICENSE). [Mediary for Android](https://github.com/XINGYI-PU/mediary-android) includes the Android client, account service and database deployment templates under its own [MIT License](https://github.com/XINGYI-PU/mediary-android/blob/main/LICENSE).

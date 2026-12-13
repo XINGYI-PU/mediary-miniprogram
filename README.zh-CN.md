@@ -125,4 +125,4 @@ npm run format:check
 
 ## 许可
 
-微信小程序、配套云函数、测试和构建工具采用 [MIT 许可证](LICENSE)。Mediary Android 应用闭源。公开下载 APK 不授予 Android 应用源码许可。
+微信小程序、配套云函数、测试和构建工具采用 [MIT 许可证](LICENSE)。[Mediary Android 仓库](https://github.com/XINGYI-PU/mediary-android)中的客户端、账号服务和数据库部署模板也采用 [MIT 许可证](https://github.com/XINGYI-PU/mediary-android/blob/main/LICENSE) 开源。
