@@ -4,14 +4,14 @@
 
 | 版本                   | 访问与下载                                                                                                                       | 源码                                                                                                 |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 微信小程序 · Medic日记 | [微信访问方式待补充](#微信访问)                                                                                                  | [v1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1) · [MIT 开源](LICENSE) |
+| 微信小程序 · Medic日记 | [微信扫码打开](#微信访问)                                                                                                        | [v1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1) · [MIT 开源](LICENSE) |
 | Android · Mediary      | [下载 0.3.0 体验版 APK](https://github.com/XINGYI-PU/mediary-android/releases/download/v0.3.0-preview/Mediary-0.3.0-preview.apk) | [闭源 · 安装说明与校验](https://github.com/XINGYI-PU/mediary-android)                                |
 
 ## 微信访问
 
-<!-- 后续在此补充经确认的微信小程序码或访问链接。 -->
+用微信「扫一扫」扫描下方小程序码，打开 **Medic日记**。如果正在手机上浏览，可先[保存小程序码](docs/miniprogram/wechat-code.jpg)，再从微信「扫一扫」的相册中选取图片。
 
-微信小程序码和访问链接待补充。开发者可按下方步骤使用微信开发者工具运行本地演示。GitHub 上的版本号仅代表源码版本。
+<img src="docs/miniprogram/wechat-code.jpg" alt="Medic日记微信小程序码" width="260" />
 
 ## 本地演示
 
@@ -35,7 +35,7 @@ npm run build
 
 **Mini Program source version 1.1.1 · 2026-12-13** · [MIT](LICENSE) · [Android preview (closed source)](https://github.com/XINGYI-PU/mediary-android)
 
-Organize medication schedules by time, record doses and request subscription reminders. The WeChat access link is pending. To preview the Mini Program locally, follow the demo instructions below.
+Organize medication schedules by time, record doses and request subscription reminders. Scan the [Mini Program code](#微信访问) with WeChat to open Medic Diary. To preview the Mini Program locally, follow the demo instructions below.
 
 ## Features
 
