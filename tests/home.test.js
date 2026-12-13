@@ -1025,3 +1025,43 @@ test('client error diagnostics identify response versus transport without loggin
   assert.equal(logs.filter((row) => row[0] === '[api-client-request]').length, 2);
   assert.equal(JSON.stringify(logs).includes(secret), false);
 });
+for (const status of ['taken', 'skipped']) {
+  for (const outcome of ['success', 'failure', 'cancel']) {
+    test(`record ${status}: subscription prompt only after success (${outcome})`, async () => {
+      const s = page({ modal: async () => ({ confirm: outcome !== 'cancel' }) });
+      const p = s.page;
+      p.setData({
+        today: [{ planId: 'a', time: '09:00', name: 'A', dose: '1' }],
+        date: '2026-11-10',
+      });
+      let calls = 0;
+      p.run = async () => {
+        calls++;
+        return outcome === 'success';
+      };
+      await p.markSlot({ currentTarget: { dataset: { time: '09:00', status } } });
+      assert.equal(p.data.showSubscribe, outcome === 'success');
+      assert.equal(p.data.subscribeAfterRecord, outcome === 'success');
+      assert.equal(calls, outcome === 'cancel' ? 0 : 1);
+      assert.equal(p.data.markingSlot, false);
+    });
+  }
+}
+for (const status of ['taken', 'skipped']) {
+  for (const reminderStatus of ['pending', 'sending']) {
+    test(`record ${status}: no prompt with ${reminderStatus} reminder`, async () => {
+      const p = page({ modal: async () => ({ confirm: true }) }).page;
+      p.setData({
+        today: [{ planId: 'a', time: '09:00', name: 'A', dose: '1' }],
+        date: '2026-11-10',
+      });
+      p.run = async () => {
+        p.setData({ reminder: { status: reminderStatus } });
+        return true;
+      };
+      await p.markSlot({ currentTarget: { dataset: { time: '09:00', status } } });
+      assert.equal(p.data.showSubscribe, false);
+      assert.equal(p.data.subscribeAfterRecord, false);
+    });
+  }
+}

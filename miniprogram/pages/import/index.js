@@ -76,7 +76,8 @@ Page({
       data: { action, consent: true, ...input },
       config: { timeout: 60000 },
     });
-    if (!result?.ok) throw Error(result?.error || '识别整理失败，请重试');
+    if (!(result == null ? undefined : result.ok))
+      throw Error((result == null ? undefined : result.error) || '识别整理失败，请重试');
     return result.data;
   },
   async recognize() {
@@ -317,7 +318,11 @@ Page({
     if (this.data.busy || this.data.locked) return;
     const id = e.currentTarget.dataset.id,
       item = this.data.items.find((p) => p.id === id);
-    if (!item?.supported || !this.data.timeGroups.some((g) => g.medicineIds.includes(id))) return;
+    if (
+      !(item == null ? undefined : item.supported) ||
+      !this.data.timeGroups.some((g) => g.medicineIds.includes(id))
+    )
+      return;
     if (!e.detail.value.includes('yes')) {
       this.setData({
         items: this.data.items.map((p) => (p.id === id ? { ...p, confirmed: false } : p)),

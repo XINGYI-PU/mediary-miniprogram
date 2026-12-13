@@ -71,7 +71,7 @@ Page({
           ? { ...r, statusText: i18n.t(statusText[r.status]), expiry: timeText(r.expiresAt) }
           : null;
       this.setData({ outgoing: decorate(state.outgoing), incoming: decorate(state.incoming) });
-      if (state.incoming?.status === 'active') {
+      if ((state.incoming == null ? undefined : state.incoming.status) === 'active') {
         const shared = await call('familyView', { token: state.incoming.token });
         if (this.hidden) return false;
         this.setData({
@@ -147,14 +147,14 @@ Page({
   },
   onShareAppMessage() {
     const r = this.data.outgoing;
-    if (r?.status === 'invited')
+    if ((r == null ? undefined : r.status) === 'invited')
       return {
         title: i18n.t('邀请你加入我的家人关怀'),
         path: '/pages/family/index?token=' + r.token,
         imageUrl: '/assets/family-share.png',
       };
     return {
-      title: i18n.t('Medi日记'),
+      title: i18n.t('Medic日记'),
       path: '/pages/home/index',
       imageUrl: '/assets/family-share.png',
     };

@@ -1,10 +1,10 @@
 <view wx:if="{{showSubscribe}}" class="overlay">
   <view class="sheet">
-    <view class="title">{{L.k0}}</view>
-    <view class="muted paragraph">{{demo ? L.k1 : longterm ? L.k2 : L.k3}}</view>
+    <view class="title">{{subscribeAfterRecord ? L.record_subscribeTitle : L.k0}}</view>
+    <view class="muted paragraph">{{demo ? L.k1 : reminder.status === 'pending' || reminder.status === 'sending' ? L.record_reminderActive : longterm ? L.k2 : L.k3}}</view>
     <view wx:if="{{error}}" class="error">{{error}}</view>
     <button
-      wx:if="{{!demo}}"
+      wx:if="{{!demo && reminder.status !== 'pending' && reminder.status !== 'sending'}}"
       class="primary"
       bindtap="subscribe"
       disabled="{{busy}}"
@@ -14,7 +14,7 @@
       class="link"
       bindtap="closeSubscribe"
       disabled="{{busy}}"
-    >{{demo ? L.k6 : L.k7}}</button>
+    >{{demo || reminder.status === 'pending' || reminder.status === 'sending' ? L.k6 : L.k7}}</button>
   </view>
 </view>
 <view class="page home-page">
@@ -38,40 +38,89 @@
       disabled="{{busy}}"
     >{{L.k26}}</button>
   </view>
-  <block wx:if="{{tab === 'me'}}">
-    <view class="card">
-      <view class="title">{{L.k18}}</view>
-      <view class="muted paragraph">{{L.k19}}</view>
-      <button class="language-option" data-language="system" bindtap="chooseLanguage">
-        <text>{{L.k20}}</text>
-        <text>{{languagePreference === 'system' ? '✓' : ''}}</text>
-      </button>
-      <button class="language-option" data-language="zh" bindtap="chooseLanguage">
-        <text>{{L.k21}}</text>
-        <text>{{languagePreference === 'zh' ? '✓' : ''}}</text>
-      </button>
-      <button class="language-option" data-language="en" bindtap="chooseLanguage">
-        <text>English</text>
-        <text>{{languagePreference === 'en' ? '✓' : ''}}</text>
-      </button>
-      <button class="language-option" data-language="ko" bindtap="chooseLanguage">
-        <text>한국어</text>
-        <text>{{languagePreference === 'ko' ? '✓' : ''}}</text>
-      </button>
-      <view class="small">{{L.k22}}</view>
+  <view wx:if="{{tab === 'me'}}" class="me-content">
+    <view class="card profile-card">
+      <view class="profile-avatar" aria-hidden="{{true}}">
+        <view class="nav-icon nav-me"></view>
+      </view>
+      <view class="profile-copy">
+        <view class="title">{{L.k12}}</view>
+        <view class="muted">{{L.k8}}</view>
+      </view>
     </view>
-    <view class="card">
-      <button class="settings-link" bindtap="privacy">{{L.k23}}</button>
+    <view wx:if="{{!consent}}" class="card welcome">
+      <view class="muted paragraph">{{L.k15}}</view>
+      <button class="link" bindtap="privacy">{{L.k16}}</button>
+      <button class="primary" bindtap="agree">{{L.k17}}</button>
+    </view>
+    <view class="settings-section">{{L.k45}}</view>
+    <view class="card settings-card">
+      <button class="settings-row" bindtap="family" disabled="{{!consent}}">
+        <view class="settings-icon family-icon" aria-hidden="{{true}}">♡</view>
+        <view class="settings-copy">
+          <view>{{L.me_family}}</view>
+          <view class="settings-description">{{L.k46}}</view>
+        </view>
+        <text class="settings-chevron" aria-hidden="{{true}}">›</text>
+      </button>
+    </view>
+    <view class="settings-section">{{L.me_settings}}</view>
+    <view class="card settings-card">
       <button
-        wx:if="{{consent}}"
-        class="settings-link danger"
-        bindtap="clear"
-        disabled="{{busy || clearingData}}"
-        loading="{{clearingData}}"
-      >{{L.k24}}</button>
+        class="settings-row"
+        bindtap="toggleLanguage"
+        aria-expanded="{{showLanguage}}"
+      >
+        <view class="settings-icon" aria-hidden="{{true}}">文</view>
+        <view class="settings-copy">{{L.k18}}<view
+          class="settings-description"
+        >{{languagePreference === 'system' ? L.k20 : languagePreference === 'zh' ? L.k21 : languagePreference === 'ko' ? '한국어' : 'English'}}</view></view>
+        <text
+          class="settings-chevron"
+          aria-hidden="{{true}}"
+        >{{showLanguage ? '⌄' : '›'}}</text>
+      </button>
+      <view wx:if="{{showLanguage}}" class="language-panel">
+        <view class="muted paragraph">{{L.k19}}</view>
+        <button class="language-option" data-language="system" bindtap="chooseLanguage">
+          <text>{{L.k20}}</text>
+          <text>{{languagePreference === 'system' ? '✓' : ''}}</text>
+        </button>
+        <button class="language-option" data-language="zh" bindtap="chooseLanguage">
+          <text>{{L.k21}}</text>
+          <text>{{languagePreference === 'zh' ? '✓' : ''}}</text>
+        </button>
+        <button class="language-option" data-language="en" bindtap="chooseLanguage">
+          <text>English</text>
+          <text>{{languagePreference === 'en' ? '✓' : ''}}</text>
+        </button>
+        <button class="language-option" data-language="ko" bindtap="chooseLanguage">
+          <text>한국어</text>
+          <text>{{languagePreference === 'ko' ? '✓' : ''}}</text>
+        </button>
+        <view class="small">{{L.k22}}</view>
+      </view>
+      <button class="settings-row settings-divider" bindtap="privacy">
+        <view class="settings-icon" aria-hidden="{{true}}">≡</view>
+        <view class="settings-copy">{{L.k23}}</view>
+        <text class="settings-chevron" aria-hidden="{{true}}">›</text>
+      </button>
     </view>
+    <block wx:if="{{consent}}">
+      <view class="settings-section">{{L.me_data}}</view>
+      <view class="card settings-card">
+        <button
+          class="settings-row danger"
+          bindtap="clear"
+          disabled="{{busy || clearingData}}"
+          loading="{{clearingData}}"
+        >
+          <view class="settings-copy">{{L.k24}}</view>
+        </button>
+      </view>
+    </block>
     <view class="small app-version">{{L.app_version}} {{appVersion}}</view>
-  </block>
+  </view>
   <block wx:if="{{consent && tab !== 'me'}}">
     <view wx:if="{{demo}}" class="notice">{{L.k25}}</view>
 
@@ -340,11 +389,6 @@
             disabled="{{busy || groupLocked}}"
           >{{L.k54}}</button>
         </view>
-      </view>
-      <view class="card">
-        <view class="title">{{L.k45}}</view>
-        <view class="muted paragraph">{{L.k46}}</view>
-        <button class="secondary" bindtap="family">{{L.k47}}</button>
       </view>
     </block>
     <block wx:if="{{tab === 'history'}}">

@@ -100,7 +100,7 @@ function validatePlan(input) {
   )
     throw Error('请选择有效的服药时段');
   for (const time of times) {
-    const label = input.timeLabels?.[time];
+    const label = input.timeLabels == null ? undefined : input.timeLabels[time];
     if (label && label !== 'after_breakfast') throw Error('请选择有效的服药时段');
     if (label) timeLabels[time] = label;
   }
@@ -253,7 +253,7 @@ function prepareSlotMutation(plans, input, action) {
         ? original.times.map((t) => (t === input.time ? input.newTime : t))
         : [input.newTime];
       if (new Set(times).size !== times.length) throw Error('该时间已存在，请修改已有时段');
-      const timeLabels = { ...(original?.timeLabels || {}) };
+      const timeLabels = { ...((original == null ? undefined : original.timeLabels) || {}) };
       if (input.newTime !== input.time) delete timeLabels[input.time];
       const updated = {
         ...(original || {}),
@@ -267,7 +267,7 @@ function prepareSlotMutation(plans, input, action) {
     }
   }
   next = next
-    .flatMap((plan) => {
+    .map((plan) => {
       if (!expected.has(plan.id)) return [plan];
       if (replacements.has(plan.id)) {
         const updated = replacements.get(plan.id);
@@ -282,6 +282,7 @@ function prepareSlotMutation(plans, input, action) {
       delete timeLabels[input.time];
       return [{ ...plan, times, timeLabels }];
     })
+    .reduce((all, rows) => all.concat(rows), [])
     .concat(additions);
   if (next.length > 20) throw Error('最多保存20个计划');
   const signature = (p) =>

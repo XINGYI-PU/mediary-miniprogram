@@ -1,10 +1,41 @@
-# Medi Diary (Medi日记) — WeChat Mini Program
+# Medic日记 · 微信小程序
 
-**Mini Program source version: 1.1.0** · Source release date: **2026-10-12**
+按时间整理用药计划，一次记录同一时段的多种药品，在「记录」中按日期回看。支持中文、English 和 한국어。
 
-A native WeChat Mini Program for organizing daily medication schedules by time, recording doses, and sending authorized subscription reminders. The interface supports Chinese, English, and Korean and uses system fonts with a health-dashboard layout.
+| 版本                   | 访问与下载                                                                                                                       | 源码                                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 微信小程序 · Medic日记 | [微信访问方式待补充](#微信访问)                                                                                                  | [v1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1) · [MIT 开源](LICENSE) |
+| Android · Mediary      | [下载 0.3.0 体验版 APK](https://github.com/XINGYI-PU/mediary-android/releases/download/v0.3.0-preview/Mediary-0.3.0-preview.apk) | [闭源 · 安装说明与校验](https://github.com/XINGYI-PU/mediary-android)                                |
 
-This repository contains the **WeChat Mini Program only**, including its supporting cloud functions and tests. The separate Mediary native App is outside this distribution. A GitHub source release does not indicate approval or publication on the WeChat platform.
+## 微信访问
+
+<!-- 后续在此补充经确认的微信小程序码或访问链接。 -->
+
+微信小程序码和访问链接待补充。开发者可按下方步骤使用微信开发者工具运行本地演示。GitHub 上的版本号仅代表源码版本。
+
+## 本地演示
+
+安装 Node.js 20 或更高版本和微信开发者工具，在项目根目录运行以下命令。
+
+```sh
+npm ci --ignore-scripts
+node scripts/setup-demo.js
+npm run build
+```
+
+在微信开发者工具中导入项目根目录。演示数据仅保存在本机，订阅提醒、家人共享和处方识别需另外[配置云服务](docs/miniprogram/DEPLOYMENT.md)。修改源码或本地配置后请重新运行 `npm run build`。
+
+## 开源范围
+
+本仓库的微信小程序、配套云函数、测试和构建工具采用 [MIT 许可证](LICENSE)。Android 应用独立发布，应用源码不公开。体验版使用开发签名，安装前请阅读[版本说明](https://github.com/XINGYI-PU/mediary-android/releases/tag/v0.3.0-preview)。
+
+---
+
+## Medic Diary for WeChat
+
+**Mini Program source version 1.1.1 · 2026-12-13** · [MIT](LICENSE) · [Android preview (closed source)](https://github.com/XINGYI-PU/mediary-android)
+
+Organize medication schedules by time, record doses and request subscription reminders. The WeChat access link is pending. To preview the Mini Program locally, follow the demo instructions below.
 
 ## Features
 
@@ -30,8 +61,9 @@ Long-term scheduling code exists for compatibility, but it must remain disabled 
 Use Node.js 20 or newer for development checks and install WeChat DevTools separately.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 node scripts/setup-demo.js
+npm run build
 npm test
 npm run check
 npm run format:check
@@ -76,6 +108,7 @@ docs/miniprogram/               English deployment, architecture and validation
 
 | Command                               | Purpose                                                               |
 | ------------------------------------- | --------------------------------------------------------------------- |
+| `npm run build`                       | Generate the DevTools client in `miniprogram-build/`                  |
 | `npm test`                            | Run domain, cloud, UI behavior, sharing, language and import tests    |
 | `npm run check`                       | Validate JS/JSON, WXML directives, routes, versions and shared copies |
 | `npm run format`                      | Format maintained JavaScript, JSON, WXSS, WXML and English docs       |
@@ -86,7 +119,7 @@ docs/miniprogram/               English deployment, architecture and validation
 
 On Windows PowerShell, use `npm.cmd` when `npm` is blocked by script execution policy.
 
-`cloudfunctions/api/domain.js` is the canonical shared module. Its copies in `miniprogram/utils/domain.js` and `cloudfunctions/remind/domain.js` must be byte-identical. Enhanced compilation and lazy code loading remain disabled because they previously caused missing SWC runtime modules.
+`cloudfunctions/api/domain.js` is the canonical shared module. Its copies in `miniprogram/utils/domain.js` and `cloudfunctions/remind/domain.js` must be byte-identical. Component lazy code loading is enabled (`requiredComponents`). ES6 transformation and enhanced compilation are disabled in both shared and local project settings to avoid the missing SWC helper failure observed with transformed code. Babel generates ES5 modules with inline helpers. Verify the resulting build on target phones before release. `npm run check` guards this combination, including local overrides.
 
 ## Data and validation boundaries
 
@@ -101,3 +134,7 @@ On Windows PowerShell, use `npm.cmd` when `npm` is blocked by script execution p
 The previous deletion failure involving an empty family index was reproduced against the real SDK and corrected. Local tests use mocked databases and delivery APIs; they do **not** prove device layout, actual notification delivery, platform approval, or successful deletion of a real user's data.
 
 See [testing](docs/miniprogram/TESTING.md), [architecture](docs/miniprogram/ARCHITECTURE.md), and [release notes](CHANGELOG.md). Cloud SDK dependency advisories and operator/privacy placeholders still require a release review; this snapshot is not a security certification or a production-readiness claim.
+
+### Mini Program release build
+
+Run `npm run build` after changing `miniprogram/`, then `npm run check` and `npm test`. DevTools previews/uploads `miniprogram-build/` (ES5 with inline helpers), not the source directory. See `docs/miniprogram/DEPLOYMENT.md` for Android verification before resubmission.

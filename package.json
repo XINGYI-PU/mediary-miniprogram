@@ -1,20 +1,26 @@
 {
-  "name": "medi-diary-miniprogram",
-  "version": "1.1.0",
+  "name": "mediary-miniprogram",
+  "version": "1.1.1",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.js",
     "check": "node scripts/check.js",
     "format": "node scripts/format.js",
     "format:check": "node scripts/format.js --check",
-    "sync:domain": "node scripts/sync.js"
+    "sync:domain": "node scripts/sync.js",
+    "build": "node scripts/build-miniprogram.js",
+    "check:release": "node scripts/build-miniprogram.js --check"
   },
   "description": "A trilingual, time-based medication diary for WeChat Mini Programs.",
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "prettier": "3.9.10",
-    "@prettier/plugin-xml": "3.4.2"
-  }
+    "@babel/core": "^7.29.13",
+    "@babel/preset-env": "^7.29.14",
+    "@prettier/plugin-xml": "3.4.2",
+    "acorn": "^8.19.0",
+    "prettier": "3.9.10"
+  },
+  "license": "MIT"
 }

@@ -12,3 +12,11 @@ Thumbs.db
 /tmp/
 /publish/
 /mobile/
+/miniprogram-build/
+/deployment/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.pem
+*.key

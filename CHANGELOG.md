@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-13
+
+- Build the Mini Program as ES5 with inline helpers and verify cold starts for all four pages.
+- Offer the next reminder subscription after a confirmed record when no reminder is pending or being sent.
+- Add a build step to CI and keep generated client configuration out of Git.
+- Publish the Mini Program under MIT. The separate Android preview remains closed source.
+
 ## 1.1.0 — 2026-10-12
 
 WeChat Mini Program source release. This version is separate from the native Mediary App and is not a WeChat platform publication record.

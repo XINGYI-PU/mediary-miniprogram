@@ -57,6 +57,7 @@ Page({
     ...i18n.data(),
     appVersion,
     tab: 'today',
+    showLanguage: false,
     demo: config.demo,
     longterm: config.subscriptionMode === 'longterm',
     plans: [],
@@ -82,6 +83,7 @@ Page({
     slotMixedFields: {},
     slotSharedTouched: {},
     showSubscribe: false,
+    subscribeAfterRecord: false,
     name: '',
     dose: '',
     times: ['08:00'],
@@ -89,7 +91,7 @@ Page({
   },
   onShow() {
     if (this.data.showForm) this.watchFormKeyboard();
-    i18n.sync(this, 'Medi日记');
+    i18n.sync(this, 'Medic日记');
     if (this.lastState) this.render(this.lastState);
     this.setData({ consent: !!wx.getStorageSync('medicine-consent-v1') });
     if (this.data.consent) this.load();
@@ -155,7 +157,7 @@ Page({
           planId: p.id,
           time,
           date,
-          status: r?.status || '',
+          status: (r == null ? undefined : r.status) || '',
           statusText: r
             ? r.status === 'taken'
               ? i18n.t('已服用')
@@ -200,7 +202,9 @@ Page({
       date,
       done: today.filter((t) => t.status === 'taken').length,
       reminder: state.reminder,
-      reminderText: i18n.t(statuses[state.reminder?.status] || '尚未开启'),
+      reminderText: i18n.t(
+        statuses[state.reminder == null ? undefined : state.reminder.status] || '尚未开启',
+      ),
       loaded: true,
     });
     this.renderPlanSlots();
@@ -219,7 +223,7 @@ Page({
         const dose = this.data.today.find((d) => d.planId === plan.id && d.time === time);
         byTime.get(time).medicines.push({
           ...plan,
-          status: dose?.status || '',
+          status: (dose == null ? undefined : dose.status) || '',
           statusText: dose ? dose.statusText : plan.courseStatus,
           canMark: !!dose && !dose.status,
           dueToday: !!dose,
@@ -230,14 +234,16 @@ Page({
       .sort((a, b) => a.time.localeCompare(b.time))
       .map((slot) => ({ ...slot, ...doseSummary(slot.medicines) }));
     const otherSlots = timeSlots(
-      otherPlans.flatMap((plan) =>
-        [...new Set(plan.times)].map((time) => ({
-          ...plan,
-          time,
-          dueToday: false,
-          statusText: plan.active ? plan.courseStatus : i18n.t('已暂停'),
-        })),
-      ),
+      otherPlans
+        .map((plan) =>
+          [...new Set(plan.times)].map((time) => ({
+            ...plan,
+            time,
+            dueToday: false,
+            statusText: plan.active ? plan.courseStatus : i18n.t('已暂停'),
+          })),
+        )
+        .reduce((all, rows) => all.concat(rows), []),
     );
     this.setData({ planSlots, otherPlans, otherSlots });
   },
@@ -253,9 +259,12 @@ Page({
       .map(([date, records]) => ({ date, slots: timeSlots(records) }));
     this.setData({ todaySlots, historyDays });
   },
+  toggleLanguage() {
+    this.setData({ showLanguage: !this.data.showLanguage });
+  },
   chooseLanguage(e) {
     i18n.setPreference(e.currentTarget.dataset.language);
-    i18n.sync(this, 'Medi日记');
+    i18n.sync(this, 'Medic日记');
     if (this.lastState) this.render(this.lastState);
     this.setData({ error: '' });
   },
@@ -313,7 +322,7 @@ Page({
     this.drugSequence = originals.length - 1;
     const reminder = this.data.reminder,
       affected =
-        reminder?.status === 'pending' &&
+        (reminder == null ? undefined : reminder.status) === 'pending' &&
         reminder.mode !== 'longterm' &&
         (reminder.planIds || [reminder.planId]).some((id) => originals.some((p) => p.id === id));
     this.setData({
@@ -342,7 +351,7 @@ Page({
     this.openForm();
     const reminder = this.data.reminder;
     const affected =
-      reminder?.status === 'pending' &&
+      (reminder == null ? undefined : reminder.status) === 'pending' &&
       reminder.mode !== 'longterm' &&
       (reminder.planIds || [reminder.planId]).includes(plan.id);
     this.setData({
@@ -525,7 +534,11 @@ Page({
   },
   time(e) {
     const index = Number(e.currentTarget.dataset.index);
-    this.setSlotTime(index, e.detail.value, this.data.timeLabels?.[this.data.times[index]]);
+    this.setSlotTime(
+      index,
+      e.detail.value,
+      this.data.timeLabels == null ? undefined : this.data.timeLabels[this.data.times[index]],
+    );
   },
   addTime() {
     // New slots require a choice; repeated clicks must not create duplicate noon doses.
@@ -596,7 +609,9 @@ Page({
     if (await this.run(action, input)) {
       this.groupSubmission = null;
       this.stopFormKeyboard();
-      const scheduled = ['pending', 'sending'].includes(this.data.reminder?.status);
+      const scheduled = ['pending', 'sending'].includes(
+        this.data.reminder == null ? undefined : this.data.reminder.status,
+      );
       const enabled = editingSlot
         ? this.data.plans.some(
             (p) =>
@@ -609,6 +624,7 @@ Page({
         showForm: false,
         tab: 'plans',
         showSubscribe: !scheduled && enabled,
+        subscribeAfterRecord: false,
         keyboardHeight: 0,
         groupLocked: false,
       });
@@ -679,7 +695,7 @@ Page({
     try {
       const reminder = this.data.reminder;
       const affectsOnce =
-        reminder?.status === 'pending' &&
+        (reminder == null ? undefined : reminder.status) === 'pending' &&
         reminder.mode !== 'longterm' &&
         (reminder.planIds || [reminder.planId]).includes(plan.id);
       const { confirm } = await i18n.modal({
@@ -721,7 +737,12 @@ Page({
           '\n' +
           i18n.t('请按实际情况确认。已记录药品保持原状态，其他时间不受影响。'),
       });
-      if (confirm) await this.run('markGroup', input);
+      if (confirm && (await this.run('markGroup', input))) {
+        const scheduled = ['pending', 'sending'].includes(
+          this.data.reminder == null ? undefined : this.data.reminder.status,
+        );
+        this.setData({ showSubscribe: !scheduled, subscribeAfterRecord: !scheduled });
+      }
     } finally {
       this.setData({ markingSlot: false });
     }
@@ -740,7 +761,11 @@ Page({
       return wx.showToast({ title: i18n.t('请先添加用药计划'), icon: 'none' });
     if (!config.templateId)
       return wx.showToast({ title: i18n.t('尚未配置订阅模板'), icon: 'none' });
-    if (['pending', 'sending'].includes(this.data.reminder?.status))
+    if (
+      ['pending', 'sending'].includes(
+        this.data.reminder == null ? undefined : this.data.reminder.status,
+      )
+    )
       return wx.showToast({ title: i18n.t('提醒已开启'), icon: 'none' });
     // 必须在用户点击事件内直接调用，不能先等待网络请求。
     wx.requestSubscribeMessage({
@@ -779,7 +804,7 @@ Page({
       if (!confirm) return;
       this.lastRunRejected = false;
       if (await this.run('clear')) {
-        const timezone = this.lastState?.timezone;
+        const timezone = this.lastState == null ? undefined : this.lastState.timezone;
         this.render({ plans: [], records: [], reminder: null, timezone });
         this.lastState = null;
         this.groupSubmission = null;

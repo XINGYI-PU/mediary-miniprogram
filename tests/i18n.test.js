@@ -117,7 +117,7 @@ test('language change updates home labels without changing medication data or ti
   assert.equal(p.data.plans[0].dose, '1片');
   assert.equal(p.data.today[0].time, '08:00');
   assert.equal(p.data.tab, 'me');
-  assert.equal(s.title, 'Medi日记');
+  assert.equal(s.title, 'Medic日记');
   assert.equal(p.data.todaySlots[0].statusText, '미기록');
   assert.equal(p.data.planSlots[0].statusText, '미기록');
   assert.equal(p.data.todaySlots[0].medicines[0].dose, '1片');

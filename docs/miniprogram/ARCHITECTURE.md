@@ -6,7 +6,7 @@ The application uses native WXML, WXSS and CommonJS JavaScript. `pages/home` ren
 
 `services/store.js` is the data boundary. Cloud mode invokes `api` with the selected operation and the phone's time zone; demo mode operates on device storage. Client identity fields are not trusted. Diagnostics contain operation metadata, failure stage, error code and an available request identifier; they omit inputs, medicine names, notes and raw upstream errors.
 
-`utils/i18n.js` persists the language preference and normalizes the language supplied by WeChat. The brand remains Medi日记 in all three interfaces. `version.js` is the source-release version, not a platform-generated package identifier.
+`utils/i18n.js` persists the language preference and normalizes the language supplied by WeChat. The brand remains Medic日记 in all three interfaces. `version.js` is the source-release version, not a platform-generated package identifier.
 
 ## Shared domain
 

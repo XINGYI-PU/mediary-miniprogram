@@ -7,7 +7,9 @@ Run `node scripts/setup-demo.js` first. Then configure your ignored files:
 - `project.config.json`: your registered Mini Program AppID.
 - `miniprogram/config.js`: `demo: false`, your cloud `envId`, an approved subscription `templateId`, and `subscriptionMode: 'once'`.
 
-Confirm that WeChat DevTools and the frontend point to the same environment. Do not overwrite an existing personal configuration with the public demo examples. Keep enhanced compilation disabled and omit lazy code loading.
+Run `npm run build` after editing these files. The generated `miniprogram-build/` folder contains your client configuration and must stay out of Git.
+
+Confirm that WeChat DevTools and the frontend point to the same environment. Do not overwrite an existing personal configuration with the public demo examples. Enable `lazyCodeLoading: "requiredComponents"` in `miniprogram/app.json`, with `es6: false` and `enhance: false` in shared and local project settings. This avoids SWC helper injection from ES6 transformation. Recompile, rerun the quality scan, and verify page navigation on target phones before release; simulator checks do not establish compatibility with older device JavaScript engines.
 
 ## Database
 
@@ -81,3 +83,13 @@ Input is one selected JPG/PNG up to 600 KB; OCR text is limited to 12,000 charac
 | Message result is unknown or sending remains stuck | Verify provider outcome before recovery; do not reset the job to pending and blindly resend                            |
 
 Before WeChat submission, complete the operator/contact/privacy fields and platform privacy declarations, check database rules and backups, review dependency advisories, and run the [device checklist](TESTING.md). GitHub publishing does not perform WeChat deployment, review or submission.
+
+Upload compatibility: with ES6 transformation disabled, avoid optional chaining (`?.`) and nullish coalescing (`??`) in Mini Program source. The upload validator rejected optional chaining in the family page even though the simulator rendered the home page. Use explicit null checks; `npm run check` guards these operators. A successful simulator run or quality scan is not proof of upload validation.
+
+## Android white-screen fix (2026-11-14)
+
+Source remains in `miniprogram/`. Run `npm run build` after source edits, then `npm run check` and `npm test`. DevTools now uses `miniprogram-build/` as its actual preview/upload root. Reopen the project if DevTools retains the old root. Do not edit generated files.
+
+The release build transforms all JavaScript to ES5 with inline Babel helpers (no external SWC/Babel runtime dependency), checks every generated module with an ES5 parser, and rejects stale output during `npm run check`. Component lazy loading remains enabled; DevTools ES6/enhanced transformations remain disabled because the source is already transformed. The two uses of `flatMap` were replaced with map/reduce.
+
+Before resubmission: test a fresh install of the experience version on a physical Android phone, including consent, first plan, taken/skipped, reminders, family navigation and image-import navigation. Capture the complete real-device flow for the review attachment requested in the rejection. Local tests and ES5 validation do not replace physical Android verification. The screenshot alone does not establish the exact runtime exception.

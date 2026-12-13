@@ -1,8 +1,9 @@
 {
   "name": "medicine-api",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "index.js",
   "dependencies": {
     "wx-server-sdk": "4.0.2"
-  }
+  },
+  "license": "MIT"
 }

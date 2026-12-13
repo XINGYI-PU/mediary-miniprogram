@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const destination = path.resolve(root, process.argv[2] || 'publish/medi-diary-miniprogram');
+const destination = path.resolve(root, process.argv[2] || 'publish/mediary-miniprogram');
 if (!destination.startsWith(root + path.sep) || fs.existsSync(destination))
   throw new Error('Use a new export directory inside this workspace.');
 const directories = [
@@ -13,6 +13,7 @@ const directories = [
   '.github',
 ];
 const files = [
+  'LICENSE',
   'README.md',
   'CHANGELOG.md',
   'VERSION',
@@ -32,7 +33,8 @@ const filter = (source) => {
     !['miniprogram/config.js', 'project.config.json', 'project.private.config.json'].includes(
       relative,
     ) &&
-    !/(^|\/)\.env(?:\.|$)|\.log$/i.test(relative)
+    !fs.lstatSync(source).isSymbolicLink() &&
+    !/(^|\/)\.env(?:\.|$)|\.(log|apk|aab|keystore|jks|pem|key|p12|sqlite|bak|zip)$/i.test(relative)
   );
 };
 fs.mkdirSync(destination, { recursive: true });

@@ -1,12 +1,12 @@
 {
-  "description": "Medi日记 · 微信小程序",
-  "miniprogramRoot": "miniprogram/",
+  "description": "Medic日记 · 微信小程序",
+  "miniprogramRoot": "miniprogram-build/",
   "cloudfunctionRoot": "cloudfunctions/",
   "compileType": "miniprogram",
   "appid": "touristappid",
-  "projectname": "Medi日记",
+  "projectname": "Medic日记",
   "setting": {
-    "es6": true,
+    "es6": false,
     "postcss": true,
     "minified": true,
     "urlCheck": true,

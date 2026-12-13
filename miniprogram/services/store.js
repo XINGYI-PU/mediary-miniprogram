@@ -29,14 +29,16 @@ async function call(action, input = {}) {
       requestId = response.requestID || response.requestId;
     if (!result || !result.ok) {
       const outdated =
-        result?.error === '不支持的操作' &&
+        (result == null ? undefined : result.error) === '不支持的操作' &&
         ['updateSlot', 'deleteSlot', 'markGroup'].includes(action);
       const error = Error(
-        outdated ? '当前服务尚未更新，暂不支持此功能。' : result?.error || '服务暂不可用',
+        outdated
+          ? '当前服务尚未更新，暂不支持此功能。'
+          : (result == null ? undefined : result.error) || '服务暂不可用',
       );
-      error.rejected = result?.ok === false;
+      error.rejected = (result == null ? undefined : result.ok) === false;
       if (outdated) error.code = 'API_VERSION_OUTDATED';
-      else if (result?.code) error.code = diagnosticValue(result.code);
+      else if (result == null ? undefined : result.code) error.code = diagnosticValue(result.code);
       error.requestId = diagnosticValue(requestId);
       logFailure(action, 'response', error, requestId);
       throw error;

@@ -5,6 +5,7 @@
 ```sh
 npm ci
 node scripts/setup-demo.js
+npm run build
 npm test
 npm run check
 npm run format:check
