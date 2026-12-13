@@ -2,16 +2,22 @@
 
 按时间整理用药计划，一次记录同一时段的多种药品，在「记录」中按日期回看。支持中文、English 和 한국어。
 
-| 版本                   | 访问与下载                | 源码                                                                                                 |
-| ---------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 微信小程序 · Medic日记 | [微信扫码打开](#微信访问) | [v1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1) · [MIT 开源](LICENSE) |
-| Android · Mediary      | 仅限获授权成员下载        | 闭源                                                                                                 |
+| 版本                   | 访问与下载                                                                                                                                   | 源码                                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 微信小程序 · Medic日记 | [微信扫码打开](#微信访问)                                                                                                                    | [v1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1) · [MIT 开源](LICENSE) |
+| Android · Mediary      | [下载 0.3.0 体验版 APK](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/Mediary-0.3.0-preview.apk) | 闭源                                                                                                 |
 
 ## 微信访问
 
 用微信「扫一扫」扫描下方小程序码，打开 **Medic日记**。如果正在手机上浏览，可先[保存小程序码](docs/miniprogram/wechat-code.jpg)，再从微信「扫一扫」的相册中选取图片。
 
 <img src="docs/miniprogram/wechat-code.jpg" alt="Medic日记微信小程序码" width="260" />
+
+## Android 体验版
+
+**[下载 Mediary 0.3.0 APK](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/Mediary-0.3.0-preview.apk)** · 65.3 MiB · [安装说明与 SHA-256 校验文件](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/android-v0.3.0-preview)
+
+支持 Android 7.0 及以上版本（arm64-v8a、x86_64）。此体验版使用开发签名，构建于 2026-10-30。请下载以 `.apk` 结尾的文件。
 
 ## 本地演示
 
@@ -27,13 +33,13 @@ npm run build
 
 ## 开源范围
 
-本仓库的微信小程序、配套云函数、测试和构建工具采用 [MIT 许可证](LICENSE)。Android 应用及其体验版安装包已移至私有仓库，仅对获授权成员开放。
+本仓库的微信小程序、配套云函数、测试和构建工具采用 [MIT 许可证](LICENSE)。Android 应用闭源，体验版 APK 可公开下载。
 
 ---
 
 ## Medic Diary for WeChat
 
-**Mini Program source version 1.1.1 · 2026-12-13** · [MIT](LICENSE) · Android preview available to authorized members only
+**Mini Program source version 1.1.1 · 2026-12-13** · [MIT](LICENSE) · [Download the Android preview APK](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/Mediary-0.3.0-preview.apk)
 
 Organize medication schedules by time, record doses and request subscription reminders. Scan the [Mini Program code](#微信访问) with WeChat to open Medic Diary. To preview the Mini Program locally, follow the demo instructions below.
 
