@@ -92,7 +92,7 @@ async function main() {
     'project.config.example.json',
     '.prettierrc.json',
     'README.md',
-    'README.en.md',
+    'README.zh-CN.md',
     'CHANGELOG.md',
   ]) {
     const file = path.join(root, name);

@@ -15,7 +15,7 @@ const directories = [
 const files = [
   'LICENSE',
   'README.md',
-  'README.en.md',
+  'README.zh-CN.md',
   'CHANGELOG.md',
   'VERSION',
   'package.json',

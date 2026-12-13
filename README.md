@@ -2,12 +2,12 @@
   <img src="docs/miniprogram/readme/wordmark.svg" width="320" alt="Medic Diary" />
 </p>
 
-<h3 align="center">Medic日记 · 微信小程序</h3>
+<h3 align="center">Medic Diary for WeChat</h3>
 
-<p align="center">按时段查看今天的用药计划，一次记录同一时间的多种药品。</p>
+<p align="center">See today’s schedule and log every medicine due at the same time in one step.</p>
 
 <p align="center">
-  <a href="#微信访问"><strong>微信访问</strong></a> · <a href="#功能">功能</a> · <a href="#android-下载">Android 下载</a> · <a href="#本地演示">本地演示</a> · <a href="#云端部署">云端部署</a> · <a href="#许可">许可</a>
+  <a href="#wechat-access"><strong>WeChat access</strong></a> · <a href="#features">Features</a> · <a href="#android-download">Android download</a> · <a href="#local-demo">Local demo</a> · <a href="#cloud-setup">Cloud setup</a> · <a href="#license">License</a>
 </p>
 
 <p align="center">
@@ -16,65 +16,67 @@
   <a href="https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/android-v0.3.0-preview"><img src="docs/miniprogram/readme/apk.svg" alt="APK · 0.3.0 preview" /></a>
 </p>
 
-<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-**今天要吃哪些药？** 打开「今日」，按时间查看药名和剂量。点「已服用」或「跳过」后，可在「记录」中按日期回看。无需安装 Android 应用即可使用微信小程序。
+**What’s due today?** Open Today to see each medicine and dose by time. Select Taken or Skip, then look up the entry by date in Records. You can use the Mini Program in WeChat without installing the Android app.
 
-## 微信访问
+<a name="微信访问"></a>
+
+## WeChat access
 
 <p align="center">
-  <a href="docs/miniprogram/wechat-code.jpg"><img src="docs/miniprogram/wechat-code.jpg" width="210" alt="Medic日记微信小程序码" /></a>
+  <a href="docs/miniprogram/wechat-code.jpg"><img src="docs/miniprogram/wechat-code.jpg" width="210" alt="WeChat Mini Program code for Medic Diary" /></a>
 </p>
 
-用微信「扫一扫」打开 **Medic日记**。在手机上浏览时，先[保存小程序码](docs/miniprogram/wechat-code.jpg)，再打开微信「扫一扫」，从相册选取图片。
+Scan the code in WeChat to open **Medic Diary**. On your phone, [save the image](docs/miniprogram/wechat-code.jpg), open Scan in WeChat and choose the image from your album.
 
-## 功能
+## Features
 
 <details>
-<summary><strong>按时段添加与记录</strong></summary>
+<summary><strong>Plan and log by time</strong></summary>
 
-在「计划」中选择时间，添加一种或多种药品，分别填写剂量，可共用疗程日期和备注。在「今日」点「已服用」或「跳过」，只会更新这个时段尚未记录的药品。删除一个时段会保留其他时间和已有记录。修改药品详情会影响该药品的完整计划。整组修改会一起保存。若暂时无法确认保存结果，草稿会保留并锁定，直到操作结果明确。
+Choose a time in Plans, add one or more medicines and enter each dose. They can share course dates and notes. In Today, Taken and Skip apply only to unrecorded doses in that time slot. Removing a slot preserves other times and past records. Editing a medicine’s details affects its entire plan. Changes to a group are saved together. If the result is uncertain, the draft stays locked until the app can confirm the outcome.
 
 </details>
 
 <details>
-<summary><strong>查看历史与切换语言</strong></summary>
+<summary><strong>Review past doses and switch languages</strong></summary>
 
-「记录」保留当时的药名、剂量、备注和本地记录时间。最多保存 20 项计划，每种药品每天最多 6 个时点。历史记录限最近 90 天、最多 1,500 条。界面默认跟随微信语言，也可在「我的」选择中文、英文或韩文。
-
-</details>
-
-<details>
-<summary><strong>订阅下一次提醒</strong></summary>
-
-默认使用一次性订阅。每次授权对应一条微信服务通知，按手机本地时间安排。记录成功后，如果没有待发送或发送中的提醒，可再次订阅。送达取决于微信授权和设备设置。只有获批适用的长期模板后才能启用长期订阅。
+Each entry in Records preserves the original medicine name, dose, note and local time. You can have up to 20 plans and six daily times per medicine. History covers up to 1,500 entries from the last 90 days. The interface follows WeChat by default. Choose Chinese, English or Korean in Me.
 
 </details>
 
 <details>
-<summary><strong>与家人共享今天的安排</strong></summary>
+<summary><strong>Subscribe to the next reminder</strong></summary>
 
-邀请在 24 小时后失效。本人确认关系后，家人只能查看当天安排和记录，无法修改计划或查看历史。删除用药数据会同时清除计划、记录、提醒和当前共享关系。语言偏好及配额计数另行管理。
+Each one-time authorization allows one WeChat service notification, scheduled in the phone’s local time zone. After logging a dose, you can subscribe again when no reminder is pending or being sent. Delivery depends on WeChat authorization and device settings. Long-term subscriptions require an approved, applicable template.
 
 </details>
 
 <details>
-<summary><strong>从处方图片导入计划</strong></summary>
+<summary><strong>Share today’s schedule with family</strong></summary>
 
-选择图片并同意后，腾讯云 OCR 提取文字。核对文字并再次同意后，混元按时段整理候选项。逐项核对药名、剂量和时间，确认后才会导入。应用不在数据库或业务日志中保存处方原图、识别文字或模型输出。服务商另有数据保留规则。
+Invitations expire after 24 hours. Once the owner confirms the relationship, family members can view only today’s schedule and records. They cannot edit plans or see past days. Deleting medication data clears plans, records, reminders and active sharing relationships. Language preferences and quota counters are managed separately.
 
 </details>
 
-## Android 下载
+<details>
+<summary><strong>Import a plan from a prescription image</strong></summary>
 
-**[下载 Mediary 0.3.0 体验版 APK](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/Mediary-0.3.0-preview.apk)** · 65.3 MiB · [版本说明](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/android-v0.3.0-preview) · [SHA-256 校验文件](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/SHA256SUMS.txt)
+With your consent, Tencent Cloud OCR extracts text from an image you select. Review the text and give separate consent for Hunyuan to group suggestions by time. Check each medicine, dose and time before confirming the import. The app does not store images, recognized text or model output in its database or business logs. Providers have their own retention policies.
 
-适用于 Android 7.0 及以上版本，支持 `arm64-v8a` 和 `x86_64`。此体验版于 2026-10-30 构建，使用开发签名。请选择 `.apk` 文件。GitHub 自动生成的源码压缩包包含微信小程序源码。
+</details>
+
+## Android download
+
+**[Download Mediary 0.3.0 preview APK](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/Mediary-0.3.0-preview.apk)** · 65.3 MiB · [Release notes](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/android-v0.3.0-preview) · [SHA-256 checksums](https://github.com/XINGYI-PU/mediary-miniprogram/releases/download/android-v0.3.0-preview/SHA256SUMS.txt)
+
+Requires Android 7.0 or later on `arm64-v8a` or `x86_64`. This preview was built on 2026-10-30 and signed with a development certificate. Choose the `.apk` file. GitHub’s automatic source archives contain the WeChat Mini Program code.
 
 <details>
-<summary><strong>如何校验安装包？</strong></summary>
+<summary><strong>How do I verify the APK?</strong></summary>
 
-在下载目录中打开 PowerShell，运行以下命令。将结果与下方的 SHA-256 比对，忽略字母大小写。如果不一致，请勿安装。
+Open PowerShell in your downloads folder and run the command below. Compare the result with this SHA-256 digest, ignoring letter case. If they differ, do not install the APK.
 
 ```powershell
 Get-FileHash .\Mediary-0.3.0-preview.apk -Algorithm SHA256
@@ -86,9 +88,9 @@ Get-FileHash .\Mediary-0.3.0-preview.apk -Algorithm SHA256
 
 </details>
 
-## 本地演示
+## Local demo
 
-安装 Node.js 20 或更高版本和微信开发者工具。在仓库根目录运行以下命令。
+Install Node.js 20 or later and WeChat DevTools. Run these commands from the repository root.
 
 ```sh
 npm ci --ignore-scripts
@@ -96,14 +98,14 @@ node scripts/setup-demo.js
 npm run build
 ```
 
-在微信开发者工具中导入仓库根目录。脚本仅在文件缺失时创建 `project.config.json` 和 `miniprogram/config.js`。示例使用 `touristappid`，如开发者工具要求，可换成自己的测试 AppID。
+Import the repository root into WeChat DevTools. Setup creates `project.config.json` and `miniprogram/config.js` only when missing. The example uses `touristappid`. Supply a registered test AppID if DevTools requires one.
 
-演示数据只保存在本机，不自动迁移至云端。演示模式不发送提醒。家人共享和处方识别需要云服务。
+Demo data stays on the device and does not migrate automatically to a cloud account. Demo mode sends no reminders. Family sharing and prescription recognition require cloud services.
 
 <details>
-<summary><strong>修改源码、构建与测试</strong></summary>
+<summary><strong>Editing, building and testing</strong></summary>
 
-修改 `miniprogram/` 或本地配置后，运行 `npm run build`。开发者工具读取生成的 `miniprogram-build/`。构建会将 JavaScript 转换为带内联辅助函数的 ES5。保留组件按需加载，关闭开发者工具的 ES6 转换和增强编译。
+Run `npm run build` after editing `miniprogram/` or local configuration. DevTools reads the generated `miniprogram-build/` folder. The build produces ES5 with inline helpers. Keep component lazy loading enabled and disable ES6 transformation and enhanced compilation in DevTools.
 
 ```sh
 npm test
@@ -111,18 +113,18 @@ npm run check
 npm run format:check
 ```
 
-在 `cloudfunctions/api/domain.js` 修改共享规则，执行 `npm run sync:domain` 同步两份副本，再重新构建。测试使用模拟服务，实际推送和真机界面需另行验证。
+Edit shared rules in `cloudfunctions/api/domain.js`, run `npm run sync:domain` to update both copies and rebuild. Tests use mock services. Check notification delivery and layouts on a physical device.
 
 </details>
 
-## 云端部署
+## Cloud setup
 
-1. 按[部署指南](docs/miniprogram/DEPLOYMENT.md)填写本地 AppID、云环境 ID 和已获批的订阅模板 ID。API 密钥只放在云函数环境变量中。
-2. 建立数据库集合，关闭客户端直接读写。使用微信开发者工具在云端安装依赖并部署 `api`、`remind` 和 `prescription`。
-3. 重新构建客户端。提交前按[真机检查清单](docs/miniprogram/TESTING.md)验证定时器、通知、账号隔离和处方导入，核对运营主体、隐私说明及依赖告警。
+1. Follow the [deployment guide](docs/miniprogram/DEPLOYMENT.md) to set your local AppID, cloud environment ID and approved subscription template ID. Keep API keys exclusively in cloud function environment variables.
+2. Create the database collections and disable direct client reads and writes. Use WeChat DevTools to deploy `api`, `remind` and `prescription` with cloud-side dependency installation.
+3. Rebuild the client. Before submission, use the [device checklist](docs/miniprogram/TESTING.md) to verify timers, notifications, account isolation and prescription import. Review operator details, privacy disclosures and dependency advisories.
 
-[项目架构](docs/miniprogram/ARCHITECTURE.md) · [更新记录](CHANGELOG.md) · [源码版本 1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1)
+[Architecture](docs/miniprogram/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Source release 1.1.1](https://github.com/XINGYI-PU/mediary-miniprogram/releases/tag/v1.1.1)
 
-## 许可
+## License
 
-微信小程序、配套云函数、测试和构建工具采用 [MIT 许可证](LICENSE)。Mediary Android 应用闭源。公开下载 APK 不授予 Android 应用源码许可。
+The WeChat Mini Program, cloud functions, tests and build tools use the [MIT License](LICENSE). Mediary for Android is closed source. Public APK downloads grant no license to the Android source code.
