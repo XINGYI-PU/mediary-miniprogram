@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="104" viewBox="0 0 400 104" role="img" aria-label="Medic Diary">
+  <style>.title{fill:#162b40}@media(prefers-color-scheme:dark){.title{fill:#f1f6fb}}</style>
+  <g transform="translate(5 12)">
+    <rect y="1" width="78" height="78" rx="23" fill="#079a83"/>
+    <path d="M23 59 54 24" stroke="#fff" stroke-width="21" stroke-linecap="round"/>
+    <path d="M22.6 59.5 36 44.4" stroke="#056e60" stroke-width="14" stroke-linecap="round"/>
+    <path d="m27 37 20 18" stroke="#079a83" stroke-width="3"/>
+    <circle cx="63" cy="62" r="19" fill="#056e60" stroke="#079a83" stroke-width="4"/>
+    <circle cx="63" cy="62" r="15" fill="none" stroke="#43d8b1" stroke-width="3"/>
+    <path d="M63 53v9l6 3" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text class="title" x="101" y="73" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="800" letter-spacing="-2.6" textLength="290" lengthAdjust="spacingAndGlyphs">Medic Diary</text>
+</svg>
